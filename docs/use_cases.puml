@@ -1,0 +1,38 @@
+@startuml Use Cases Overview
+left to right direction
+
+actor "Eigner" as eigner
+actor "Inspektor" as inspektor
+actor "Zulassungsstelle" as zulassungsstelle
+actor "Zeitgeber" as zeitgeber
+actor "Hafen" as hafen
+
+rectangle "BAHT Schiffszulassung" {
+    usecase "UC-001\nKonto eröffnen" as UC001
+    usecase "UC-002\nAnmelden" as UC002
+    usecase "UC-003\nZulassung beantragen" as UC003
+    usecase "UC-004\nSchiff abnehmen" as UC004
+    usecase "UC-005\nMangelbehebung melden" as UC005
+    usecase "UC-006\nVerfügung erlassen" as UC006
+    usecase "UC-007\nAusweis und Schild ausgeben" as UC007
+    usecase "UC-008\nÄnderung beantragen" as UC008
+    usecase "UC-009\nZulassung löschen" as UC009
+    usecase "UC-010\nNachprüfung auslösen" as UC010
+}
+
+eigner --> UC001
+eigner --> UC002
+eigner --> UC003
+eigner --> UC005
+eigner --> UC008
+inspektor --> UC002
+inspektor --> UC004
+zulassungsstelle --> UC002
+zulassungsstelle --> UC006
+zulassungsstelle --> UC007
+zulassungsstelle --> UC009
+zeitgeber --> UC010
+UC006 --> hafen
+UC009 --> hafen
+
+@enduml

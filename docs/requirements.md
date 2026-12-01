@@ -22,6 +22,7 @@
 - **FR-019:** Als Eigner möchte ich nach der Anmeldung meine Schiffe sehen, damit ich den Stand meiner Zulassungen kenne.
 - **FR-020:** Als Inspektor möchte ich nach der Anmeldung die mir zugewiesenen Schiffe sehen, damit ich meine Inspektionen planen kann.
 - **FR-021:** Als Zulassungsstelle möchte ich alle Schiffe und Dossiers sehen, damit ich Anträge und Verfügungen bearbeiten kann.
+- **FR-022:** Als Eigner möchte ich die Behebung eines Mangels melden und bei einem schweren Mangel den Werftbericht beilegen, damit der Inspektor das Schiff abschliessend beurteilen kann.
 
 ## Non-functional requirements
 - **NFR-001:** Die Anwendung übermittelt jeden Abend um 18:00 Uhr einen Report mit Debitoren- und Rechnungsdaten an SAP. Daten, die nach dem Lauf gesichert werden, sind im nächsten Lauf enthalten.
@@ -35,3 +36,4 @@
 - **C-005:** Das Einspracheverfahren und die Kapitänszulassung sind nicht Teil der Anwendung.
 - **C-006:** Zehn Jahre nach der Löschung wird das Dossier ins Archiv verschoben; das Archiv ist ausserhalb der Anwendung und wird vom Archiv verwaltet.
 - **C-007:** Daten zum Eigner und zu den Inspektionen sind geschützt. Auskünfte zu einzelnen Angaben der Zulassung an Dritte erfolgen auf Anfrage ausserhalb der Anwendung (kein Zugriff für die Öffentlichkeit).
+- **C-008:** Der Eigner hat für die Behebung eines Mangels 30 Tage Zeit, bei leichtem wie bei schwerem Mangel. Gelingt die Behebung innerhalb dieser Frist, führt der Mangel nicht zur Ablehnung.
