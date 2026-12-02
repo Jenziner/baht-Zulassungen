@@ -38,7 +38,7 @@ erDiagram
 | Hat Motor | Ja/Nein | Ja | Bestimmt, ob der Prüfbereich Motor gilt |
 | Hat Schraube | Ja/Nein | Ja | Bestimmt, ob der Prüfbereich Schraube gilt |
 | Eigner | Beziehung | Ja | Genau ein Eigner (Haupteigentümer, gegenüber der Behörde verantwortlich) |
-| Inspektor | Beziehung | Nein | Fest zugewiesen durch die Zulassungsstelle, wird nicht für jeden Antrag neu bestimmt; bei Seewechsel neu bestimmt (UC-008); dem See zugeteilt |
+| Inspektor | Beziehung | Nein | Fest zugewiesen durch die Zulassungsstelle (UC-003), wird nicht für jeden Antrag neu bestimmt; bei Seewechsel neu bestimmt (UC-008); dem See zugeteilt |
 | Anlegestelle | Beziehung | Ja | Gehört zu einem Hafen am See des Antrags |
 | Betriebsart | Aufzählung | Ja | Nur «privat» zulässig |
 
@@ -64,11 +64,11 @@ erDiagram
 ## Antrag
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Typ | Aufzählung (Zulassung, Änderung, Löschung, Nachprüfung) | Ja | Nachprüfung wird vom Zeitgeber ausgelöst (UC-010) |
+| Typ | Aufzählung (Zulassung, Änderung, Löschung, Nachprüfung, Nachkontrolle) | Ja | Nachprüfung wird vom Zeitgeber ausgelöst (UC-010); die Nachinspektion läuft als Nachprüfung mit Frist 1 Jahr. Nachkontrolle wird mit der ersten Mangelmeldung angelegt (UC-005) |
 | Eingereicht am | Datum | Ja | |
 | See | Beziehung | Ja | Bestimmt die zuständigen Inspektoren |
-| Inspektor | Beziehung | Nein | Bei Zulassung manuell durch die Zulassungsstelle zugewiesen; bei Nachprüfung der Inspektor des Schiffs; dem See des Antrags zugeteilt |
-| Status | Aufzählung (offen, in Inspektion, entschieden) | Ja | Nachprüfung beginnt im Status in Inspektion; Änderung und Löschung gehen von offen auf entschieden, ohne Inspektion |
+| Inspektor | Beziehung | Nein | Bei Zulassung manuell durch die Zulassungsstelle zugewiesen (UC-003); bei Nachprüfung und Nachkontrolle der Inspektor des Schiffs; dem See des Antrags zugeteilt |
+| Status | Aufzählung (offen, in Inspektion, entschieden) | Ja | Nachprüfung und Nachkontrolle beginnen im Status in Inspektion; Änderung und Löschung gehen von offen auf entschieden, ohne Inspektion |
 | Änderungsgegenstand | Aufzählung (Eigentümerwechsel, Seewechsel, Hafenwechsel, Anlegestelle) | Nein | Nur bei Typ Änderung; alle gelten als Änderung mit der Pauschale von C-002; Eigentümerwechsel ist der Übertrag mit bestehender Nummer, die Abmeldung läuft als Löschung (UC-009) plus Neuantrag (UC-003) mit neuer Nummer |
 | Neuer Eigner | Beziehung | Nein | Nur bei Eigentümerwechsel; hat ein Konto (UC-008 BR-005) |
 
