@@ -44,7 +44,12 @@ UC006 --> eigner
 UC006 --> hafen
 UC007 --> eigner
 UC008 --> eigner
+UC008 --> hafen
+UC009 --> eigner
+UC009 --> inspektor
 UC009 --> hafen
+UC010 --> eigner
+UC010 --> inspektor
 UC011 --> eigner
 UC011 --> inspektor
 
