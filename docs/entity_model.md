@@ -2,11 +2,16 @@
 
 ```mermaid
 erDiagram
+    HAUPTDOSSIER ||--o| EIGNER : "Rolle"
+    HAUPTDOSSIER ||--o| INSPEKTOR : "Rolle"
+    HAUPTDOSSIER ||--o{ SUBDOSSIER : "gliedert sich in"
+    SUBDOSSIER ||--o{ DOKUMENT : "enthält"
+    SCHIFF ||--|| SUBDOSSIER : "geführt in"
     EIGNER ||--o{ SCHIFF : "hält"
     SEE ||--o{ HAFEN : "hat"
     HAFEN ||--o{ ANLEGESTELLE : "hat"
     ANLEGESTELLE ||--o{ SCHIFF : "Liegeplatz von"
-    SEE ||--o{ INSPEKTOR : "zugeteilt"
+    SEE }o--o{ INSPEKTOR : "zugeteilt"
     SCHIFF ||--o| ZULASSUNG : "hat"
     ZULASSUNGSNUMMER ||--o{ ZULASSUNG : "vergeben als"
     EIGNER ||--o{ ANTRAG : "stellt"
@@ -19,8 +24,6 @@ erDiagram
     ANTRAG ||--|| VERFUEGUNG : "entschieden durch"
     VERFUEGUNG ||--|| RECHNUNG : "begleitet von"
     VERFUEGUNG ||--o{ ZUSTELLNACHWEIS : "belegt durch"
-    SCHIFF ||--|| DOSSIER : "geführt in"
-    DOSSIER ||--o{ DOKUMENT : "enthält"
     GEBUEHRENTARIF ||--o{ RECHNUNG : "bemisst"
 ```
 
@@ -59,7 +62,8 @@ erDiagram
 |---|---|---|---|
 | Typ | Aufzählung (Zulassung, Änderung, Löschung) | Ja | |
 | Eingereicht am | Datum | Ja | |
-| See | Beziehung | Ja | Bestimmt den Inspektor |
+| See | Beziehung | Ja | Bestimmt die zuständigen Inspektoren |
+| Inspektor | Beziehung | Nein | Manuell durch die Zulassungsstelle zugewiesen; dem See des Antrags zugeteilt |
 | Status | Aufzählung (offen, in Inspektion, entschieden) | Ja | |
 | Änderungsgegenstand | Aufzählung (Eigentümerwechsel, Seewechsel, Hafenwechsel, übrige Daten) | Nein | Nur bei Typ Änderung; alle gelten als Änderung mit der Pauschale von C-002 |
 | Art des Wechsels | Aufzählung (Übertrag, Abmeldung) | Nein | Nur bei Eigentümerwechsel; bei Übertrag bleibt die Nummer, bei Abmeldung folgt eine Neuanmeldung mit neuer Nummer |
@@ -126,21 +130,30 @@ erDiagram
 | Betrag | Betrag in CHF | Ja | Offen, Beträge noch nicht geliefert |
 | Gültig ab | Datum | Ja | |
 
-## Eigner
+## Hauptdossier
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | UID | UUID | Ja | Vom System vergeben, unveränderlich, eindeutig |
-| Mail | Text | Ja | Eindeutig; einzige technisch verpflichtende Angabe (C-009) |
-| Name | Text | Nein | Fachlich Pflicht für die Zulassung (UC-003) |
-| Adresse | Text | Nein | Fachlich Pflicht für die Zulassung (UC-003) |
+| Mail | Text | Ja | Eindeutig; einzige technisch verpflichtende Angabe (C-009); eine Person mit mehreren Rollen hat ein Hauptdossier mit derselben Mail |
+| Name | Text | Nein | Fachlich Pflicht für Eigner (UC-001 BR-002) |
+| Adresse | Text | Nein | Fachlich Pflicht für Eigner (UC-001 BR-002) |
+
+## Sub-Dossier
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| Typ | Aufzählung (Eigner-Administration, Inspektor-Administration, Schiff) | Ja | Je Hauptdossier höchstens eines je Rolle; Schiff: genau eines je Schiff |
+| Gelöscht am | Datum | Nein | Nur Typ Schiff; Start der 10 Jahre bis zur Archivierung (C-006) |
+
+## Eigner
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| Rolle | Beziehung zum Hauptdossier | Ja | Besteht mit dem Sub-Dossier Eigner-Administration; keine eigenen Attribute |
 
 ## Inspektor
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| UID | UUID | Ja | Vom System vergeben, unveränderlich, eindeutig |
-| Mail | Text | Ja | Eindeutig (C-009) |
-| Name | Text | Nein | Fachlich Pflicht |
-| See | Beziehung | Ja | Genau ein zugeteilter See; Zuordnung durch die Zulassungsstelle |
+| Rolle | Beziehung zum Hauptdossier | Ja | Besteht mit dem Sub-Dossier Inspektor-Administration |
+| Seen | Beziehung | Nein | Null bis mehrere zugeteilte Seen, zugeordnet durch die Zulassungsstelle; ohne See keine Zuweisung von Schiffen (UC-003 BR-003) |
 
 ## See
 | Attribute | Type | Required | Validation rule |
@@ -164,11 +177,5 @@ erDiagram
 ## Dokument
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Typ | Aufzählung (Zulassungsausweis, Schild, Verfügung, Rechnung, Zustellnachweis, Abnahmeprotokoll, Werftbericht, Mail) | Ja | Mail: eingegangene und gesendete Mails werden im Dossier abgelegt |
+| Typ | Aufzählung (Zulassungsausweis, Schild, Verfügung, Rechnung, Zustellnachweis, Abnahmeprotokoll, Werftbericht, Mail) | Ja | Mail: eingegangene und gesendete Mails werden im passenden Sub-Dossier abgelegt |
 | Erstellt am | Datum | Ja | |
-
-## Dossier
-| Attribute | Type | Required | Validation rule |
-|---|---|---|---|
-| Schiff | Beziehung | Ja | Genau ein Dossier je Schiff |
-| Gelöscht am | Datum | Nein | Start der 10 Jahre bis zur Archivierung (C-006) |
