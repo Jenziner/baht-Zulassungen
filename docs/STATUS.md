@@ -12,7 +12,7 @@
 | Requirements | docs/requirements.md | Approved (Teil D: FR-013, FR-026, C-002, C-003 angepasst, C-013 neu am 2026-12-02) | 2026-12-02 |
 | Entity model | docs/entity_model.md | Approved (Teil D: Antrag Nachprüfung, Schiff Inspektor, Verfügung Vorlage, Rechnung Löschung, Telefonnummer; Teil E: Antrag Typ Nachkontrolle am 2026-12-02) | 2026-12-02 |
 | Use case diagram | docs/use_cases.puml | Approved (ohne gerenderte PNG-Datei; UC-012 ergänzt; Teil E: Empfänger bei UC-008, UC-009, UC-010 ergänzt am 2026-12-02) | 2026-12-02 |
-| Spec-Review | docs/spec-review.md | Draft (Teil E) | |
+| Spec-Review | docs/spec-review.md | Approved (Advisory-Punkte bewusst offen) | 2026-12-02 |
 
 ## Use cases
 
@@ -35,20 +35,20 @@
 
 | ID | Name | Status | Chained UCs |
 |---|---|---|---|
-| TC-001 | Erstzulassung positiv bis Übergabe | Draft | UC-001, UC-002, UC-003, UC-004, UC-006, UC-007 |
-| TC-002 | Erstzulassung mit Mängeln und Nachkontrolle | Draft | UC-003, UC-004, UC-005, UC-006 |
-| TC-003 | Erstzulassung abgelehnt | Draft | UC-003, UC-004, UC-006, UC-012 |
-| TC-004 | Periodische Nachprüfung | Draft | UC-010, UC-004 |
-| TC-005 | Hafenwechsel | Draft | UC-008 |
-| TC-006 | Eigentümerwechsel mit Übertrag | Draft | UC-001, UC-008, UC-007 |
-| TC-007 | Seewechsel mit neuem Inspektor | Draft | UC-002, UC-008, UC-007, UC-010 |
-| TC-008 | Löschung durch Eigner, Nummer gesperrt | Draft | UC-009, UC-003, UC-004, UC-006 |
-| TC-009 | Löschung von Amtes wegen | Draft | UC-009, UC-012 |
+| TC-001 | Erstzulassung positiv bis Übergabe | Approved | UC-001, UC-002, UC-003, UC-004, UC-006, UC-007 |
+| TC-002 | Erstzulassung mit Mängeln und Nachkontrolle | Approved | UC-003, UC-004, UC-005, UC-006 |
+| TC-003 | Erstzulassung abgelehnt | Approved | UC-003, UC-004, UC-006, UC-012 |
+| TC-004 | Periodische Nachprüfung | Approved | UC-010, UC-004 |
+| TC-005 | Hafenwechsel | Approved | UC-008 |
+| TC-006 | Eigentümerwechsel mit Übertrag | Approved | UC-001, UC-008, UC-007 |
+| TC-007 | Seewechsel mit neuem Inspektor | Approved | UC-002, UC-008, UC-007, UC-010 |
+| TC-008 | Löschung durch Eigner, Nummer gesperrt | Approved | UC-009, UC-003, UC-004, UC-006 |
+| TC-009 | Löschung von Amtes wegen | Approved | UC-009, UC-012 |
 
 ## Change log / open decisions
 
 - Dokumentsprache im Repo: Deutsch (Space-Instruktion). Das Playbook nennt noch Englisch und wird vom Benutzer später angepasst. Überschriften der Vorlagen, IDs und Dateinamen bleiben unverändert. Umlaute in Dateinamen werden als ae, oe, ue geschrieben (vom Benutzer bestätigt am 2026-12-02). (type: decision)
-- Spec-Review (Teil E): Der Bericht liegt in docs/spec-review.md. Offene Advisory-Punkte: FR-021 ohne UC, CHF 50.00 in mehreren UCs ausgeschrieben, UC-009 mit 10 Hauptschritten, Wiedervergabe der reservierten Nummer (UC-006 BR-002), NFR-002 und nächtlicher Lauf, Sprache in UC-004 BR-001. (type: open question)
+- Spec-Review (Teil E): Der Bericht liegt in docs/spec-review.md. Die Advisory-Punkte (FR-021 ohne UC, CHF 50.00 in mehreren UCs ausgeschrieben, UC-009 mit 10 Hauptschritten, Wiedervergabe der reservierten Nummer (UC-006 BR-002), NFR-002 und nächtlicher Lauf, Sprache in UC-004 BR-001) bleiben bewusst unverändert offen (vom Benutzer entschieden am 2026-12-02). (type: decision)
 - Nachkontrolle (Teil E): UC-005 legt mit der ersten Mangelmeldung einen Antrag Typ Nachkontrolle im Status in Inspektion an (ein offener Antrag je Schiff, UC-005 BR-004). Die Nachinspektion läuft als Nachprüfung mit Frist 1 Jahr. Die Nachkontrolle setzt eine aktive Zulassung voraus. (vom Benutzer entschieden am 2026-12-02) (type: decision)
 - Nachprüfung und Seen-Entzug (Teil E): UC-010 nimmt den Inspektor des Schiffs auch dann, wenn ihm der See inzwischen entzogen wurde. Bewusst offen gelassen, organisatorisch noch nie vorgekommen. (vom Benutzer entschieden am 2026-12-02) (type: decision)
 - Erstzulassung mit Mängeln (Teil E): Der Inspektor kann ein Schiff mit Mängeln erstzulassen (Antrag Annahme); UC-006 verfügt dann positiv, die Mängel laufen über UC-005. (vom Benutzer bestätigt am 2026-12-02) (type: decision)
@@ -80,4 +80,4 @@
 
 ## Next session
 
-PR spec/tc-review prüfen und mergen (durch den Benutzer). Danach Test Cases (Draft) und docs/spec-review.md vom Benutzer im Chat freigeben lassen; die Status auf Approved setzt nur der Benutzer. Offene Advisory-Punkte aus dem Review entscheiden oder bewusst offen lassen.
+Keine. Das vereinbarte Dokumentenset (Vision, Requirements, Entity-Modell, Use-Case-Diagramm, UC-001 bis UC-012, TC-001 bis TC-009, Spec-Review) ist freigegeben. Weitere Änderungen laufen über die Spezifikation zuerst (neuer Chat im Fortsetzungsmodus).
