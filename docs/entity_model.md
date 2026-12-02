@@ -25,6 +25,7 @@ erDiagram
     VERFUEGUNG ||--|| RECHNUNG : "begleitet von"
     VERFUEGUNG ||--o{ ZUSTELLNACHWEIS : "belegt durch"
     GEBUEHRENTARIF ||--o{ RECHNUNG : "bemisst"
+    STUNDENSATZ ||--o{ RECHNUNG : "bemisst"
 ```
 
 ## Schiff
@@ -45,7 +46,8 @@ erDiagram
 | Status | Aufzählung (aktiv, gelöscht) | Ja | |
 | Zulassungsnummer | Beziehung | Ja | Genau eine Nummer |
 | Zugelassen am | Datum | Ja | |
-| Nächste Inspektion fällig am | Datum | Ja | Frist nach C-004 |
+| Nächste Inspektion fällig am | Datum | Ja | Frist nach C-004; bei der Verfügung aus dem Abnahmeprotokoll übernommen |
+| Ausgegeben am | Datum | Nein | Datum der Übergabe von Zulassungsausweis und Schild (UC-007) |
 | Gelöscht am | Datum | Nein | Nur bei Status gelöscht |
 | Löschgrund | Aufzählung (Eigner, Amt, Inspektor) | Nein | Nur bei Status gelöscht (FR-010 bis FR-012) |
 
@@ -73,17 +75,17 @@ erDiagram
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | Inspektor | Beziehung | Ja | Dem See des Antrags zugeteilt |
-| Art | Aufzählung (Erstabnahme, periodische Nachprüfung, Nachinspektion) | Ja | |
+| Art | Aufzählung (Erstabnahme, periodische Nachprüfung, Nachinspektion, Nachkontrolle) | Ja | Nachkontrolle: Wiederholung der Abnahme nach Mängeln, nur für die betroffenen Bereiche |
 | Durchgeführt am | Datum | Ja | |
 | Aufwand | Zahl (Stunden) | Ja | Grundlage der Verrechnung (C-002) |
 
 ## Prüfpunkt
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Bereich | Aufzählung (Rumpf, Motor, Schraube, Elektronik/Navigation/Funk, Dokumente) | Ja | Motor und Schraube nur, wenn das Schiff sie hat; Dokumente umfasst Versicherungsdokumente und Wartungsbuch |
+| Bereich | Aufzählung (Rumpf, Motor, Schraube, Elektronik/Navigation/Funk, Dokumente) | Ja | Motor und Schraube nur, wenn das Schiff sie hat; Dokumente umfasst Versicherungsdokumente und Wartungsbuch; jeder Bereich ist für sich gültig |
 | Ergebnis | Aufzählung (ok, leichter Mangel, schwerer Mangel) | Ja | |
 | Behebung bis | Datum | Nein | Nur bei Mangel; Datum der Inspektion plus 30 Tage (C-008) |
-| Bemerkung | Text | Nein | Pflicht bei Mangel [ASSUMPTION] |
+| Bemerkung | Text | Nein | Pflicht bei Mangel (UC-004 BR-002) |
 
 ## Mangelmeldung
 | Attribute | Type | Required | Validation rule |
@@ -97,6 +99,7 @@ erDiagram
 |---|---|---|---|
 | Antrag des Inspektors | Aufzählung (Annahme, Ablehnung) | Ja | |
 | Begründung | Text | Nein | Pflicht bei Ablehnung [ASSUMPTION] |
+| Nächste Inspektion am | Datum | Nein | Bei Annahme vom Inspektor festgelegt; in der Regel 2 Jahre, bei gravierenden Beanstandungen 1 Jahr (C-004) |
 
 ## Verfügung
 | Attribute | Type | Required | Validation rule |
@@ -104,14 +107,14 @@ erDiagram
 | Art | Aufzählung (positiv, negativ) | Ja | |
 | Datum | Datum | Ja | |
 | Begründung | Text | Ja | |
-| Rechtsmittelbelehrung | Text | Ja | |
+| Rechtsmittelbelehrung | Text | Ja | Standardtext der Vorlage |
 | Versandart | Aufzählung (Mail mit Signatur, Einschreiben) | Ja | Positive Verfügung per Mail mit Signatur, negative per Einschreiben (C-003) |
 
 ## Rechnung
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Betrag | Betrag in CHF | Ja | Aus Gebührentarif beziehungsweise C-002 |
-| Fällig am | Datum | Ja | Rechnungsdatum plus 30 Tage (C-001) |
+| Betrag | Betrag in CHF | Ja | Aus Gebührentarif, Stundensatz beziehungsweise C-002 |
+| Fällig am | Datum | Ja | Von der Zulassungsstelle erfasst: Rechtskraft der Verfügung plus 30 Tage (C-001) |
 | Grundlage | Aufzählung (Zulassung, Änderung, Inspektion) | Ja | |
 | An SAP gemeldet am | Datum | Nein | Gesetzt durch den Abendlauf (NFR-001) |
 
@@ -120,14 +123,20 @@ erDiagram
 |---|---|---|---|
 | Versandart | Aufzählung (Mail, Einschreiben) | Ja | |
 | Zeitpunkt | Zeitstempel | Ja | |
-| Nachweis | Dokument | Ja | [ASSUMPTION: auch beim Einschreiben; offen] |
+| Nachweis | Dokument | Ja | Bei Mail der Versandbeleg (UC-006), bei Einschreiben der eingegangene Nachweis (UC-012) |
 
 ## Gebührentarif
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | Klasse | Aufzählung (Motorboot, Segelboot) | Ja | |
 | Gewichtsstufe | Aufzählung (bis 500 kg, 501 bis 1000 kg, über 1000 kg) | Ja | |
-| Betrag | Betrag in CHF | Ja | Offen, Beträge noch nicht geliefert |
+| Betrag | Betrag in CHF | Ja | Konfigurativer Wert gemäss Verordnung (C-012) |
+| Gültig ab | Datum | Ja | |
+
+## Stundensatz
+| Attribute | Type | Required | Validation rule |
+|---|---|---|---|
+| Betrag je Stunde | Betrag in CHF | Ja | Konfigurativer Wert gemäss Verordnung (C-012), für alle gleich |
 | Gültig ab | Datum | Ja | |
 
 ## Hauptdossier

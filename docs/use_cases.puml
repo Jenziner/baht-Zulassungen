@@ -19,6 +19,7 @@ rectangle "BAHT Schiffszulassung" {
     usecase "UC-009\nZulassung löschen" as UC009
     usecase "UC-010\nNachprüfung auslösen" as UC010
     usecase "UC-011\nKontodaten ergänzen" as UC011
+    usecase "UC-012\nZustellnachweis ablegen" as UC012
 }
 
 zulassungsstelle --> UC001
@@ -31,14 +32,17 @@ zulassungsstelle --> UC007
 zulassungsstelle --> UC008
 zulassungsstelle --> UC009
 zulassungsstelle --> UC011
+zulassungsstelle --> UC012
 zeitgeber --> UC010
 UC001 --> eigner
 UC002 --> inspektor
 UC003 --> eigner
 UC004 --> inspektor
+UC004 --> eigner
 UC005 --> eigner
 UC006 --> eigner
 UC006 --> hafen
+UC007 --> eigner
 UC008 --> eigner
 UC009 --> hafen
 UC011 --> eigner
