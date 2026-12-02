@@ -13,7 +13,7 @@
 
 ## Preconditions
 
-- Die Zulassung besteht, und Zulassungsausweis und Schild liegen zur Übergabe bereit (UC-006).
+- Die Zulassung besteht, und Zulassungsausweis und Schild liegen zur Übergabe bereit (UC-006 oder UC-008).
 
 ## Main Success Scenario
 
@@ -58,6 +58,6 @@
 
 Abholen darf der Eigner persönlich oder eine Person mit Vollmacht des Eigners. Vorweisen der Vollmacht genügt; sie wird nicht im System abgelegt.
 
-### BR-002: Einmalige Ausgabe
+### BR-002: Einmalige Ausgabe je Nummer und Eigner
 
-Zulassungsausweis und Schild werden je Zulassung einmal ausgegeben. Ersatz bei Verlust ist nicht Teil der Spezifikation.
+Zulassungsausweis und Schild werden je Zulassungsnummer und Eigner einmal ausgegeben. Nach einem Übertrag (neuer Eigner) oder einem Seewechsel (neue Nummer) leert UC-008 das Datum der Ausgabe, und die Ausgabe gilt erneut. Ersatz bei Verlust ist nicht Teil der Spezifikation.

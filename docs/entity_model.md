@@ -8,6 +8,7 @@ erDiagram
     SUBDOSSIER ||--o{ DOKUMENT : "enthält"
     SCHIFF ||--|| SUBDOSSIER : "geführt in"
     EIGNER ||--o{ SCHIFF : "hält"
+    INSPEKTOR ||--o{ SCHIFF : "betreut"
     SEE ||--o{ HAFEN : "hat"
     HAFEN ||--o{ ANLEGESTELLE : "hat"
     ANLEGESTELLE ||--o{ SCHIFF : "Liegeplatz von"
@@ -37,18 +38,19 @@ erDiagram
 | Hat Motor | Ja/Nein | Ja | Bestimmt, ob der Prüfbereich Motor gilt |
 | Hat Schraube | Ja/Nein | Ja | Bestimmt, ob der Prüfbereich Schraube gilt |
 | Eigner | Beziehung | Ja | Genau ein Eigner (Haupteigentümer, gegenüber der Behörde verantwortlich) |
+| Inspektor | Beziehung | Nein | Fest zugewiesen durch die Zulassungsstelle, wird nicht für jeden Antrag neu bestimmt; bei Seewechsel neu bestimmt (UC-008); dem See zugeteilt |
 | Anlegestelle | Beziehung | Ja | Gehört zu einem Hafen am See des Antrags |
 | Betriebsart | Aufzählung | Ja | Nur «privat» zulässig |
 
 ## Zulassung
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Status | Aufzählung (aktiv, gelöscht) | Ja | |
+| Status | Aufzählung (aktiv, gelöscht) | Ja | Nach Fristablauf einer Nachprüfung bleibt der Status aktiv, bis die Zulassungsstelle löscht (UC-010 BR-003) |
 | Zulassungsnummer | Beziehung | Ja | Genau eine Nummer |
 | Zugelassen am | Datum | Ja | |
-| Nächste Inspektion fällig am | Datum | Ja | Frist nach C-004; bei der Verfügung aus dem Abnahmeprotokoll übernommen |
-| Ausgegeben am | Datum | Nein | Datum der Übergabe von Zulassungsausweis und Schild (UC-007) |
-| Gelöscht am | Datum | Nein | Nur bei Status gelöscht |
+| Nächste Inspektion fällig am | Datum | Ja | Frist nach C-004; bei der Verfügung aus dem Abnahmeprotokoll übernommen, nach jeder Nachprüfung nachgeführt (UC-004 A4) |
+| Ausgegeben am | Datum | Nein | Datum der Übergabe von Zulassungsausweis und Schild (UC-007); bei Übertrag oder Seewechsel geleert (UC-008) |
+| Gelöscht am | Datum | Nein | Nur bei Status gelöscht; Datum der Rechtskraft der Löschverfügung (UC-009) |
 | Löschgrund | Aufzählung (Eigner, Amt, Inspektor) | Nein | Nur bei Status gelöscht (FR-010 bis FR-012) |
 
 ## Zulassungsnummer
@@ -56,20 +58,19 @@ erDiagram
 |---|---|---|---|
 | Seekürzel | Text | Ja | Genau 3 Buchstaben, das Kürzel eines Sees |
 | Laufnummer | Zahl | Ja | Genau 5 Ziffern; Kürzel plus Laufnummer sind eindeutig |
-| Gesperrt bis | Datum | Nein | Löschdatum plus 5 Jahre (FR-018) |
+| Gesperrt bis | Datum | Nein | Löschdatum plus 5 Jahre (FR-018); auch bei der alten Nummer nach einem Seewechsel |
 | Reserviert für Eigner | Beziehung | Nein | Nur dieser Eigner erhält die Nummer in der Sperrzeit wieder |
 
 ## Antrag
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Typ | Aufzählung (Zulassung, Änderung, Löschung) | Ja | |
+| Typ | Aufzählung (Zulassung, Änderung, Löschung, Nachprüfung) | Ja | Nachprüfung wird vom Zeitgeber ausgelöst (UC-010) |
 | Eingereicht am | Datum | Ja | |
 | See | Beziehung | Ja | Bestimmt die zuständigen Inspektoren |
-| Inspektor | Beziehung | Nein | Manuell durch die Zulassungsstelle zugewiesen; dem See des Antrags zugeteilt |
-| Status | Aufzählung (offen, in Inspektion, entschieden) | Ja | |
-| Änderungsgegenstand | Aufzählung (Eigentümerwechsel, Seewechsel, Hafenwechsel, übrige Daten) | Nein | Nur bei Typ Änderung; alle gelten als Änderung mit der Pauschale von C-002 |
-| Art des Wechsels | Aufzählung (Übertrag, Abmeldung) | Nein | Nur bei Eigentümerwechsel; bei Übertrag bleibt die Nummer, bei Abmeldung folgt eine Neuanmeldung mit neuer Nummer |
-| Neuer Eigner | Beziehung | Nein | Nur bei Eigentümerwechsel |
+| Inspektor | Beziehung | Nein | Bei Zulassung manuell durch die Zulassungsstelle zugewiesen; bei Nachprüfung der Inspektor des Schiffs; dem See des Antrags zugeteilt |
+| Status | Aufzählung (offen, in Inspektion, entschieden) | Ja | Nachprüfung beginnt im Status in Inspektion; Änderung und Löschung gehen von offen auf entschieden, ohne Inspektion |
+| Änderungsgegenstand | Aufzählung (Eigentümerwechsel, Seewechsel, Hafenwechsel, Anlegestelle) | Nein | Nur bei Typ Änderung; alle gelten als Änderung mit der Pauschale von C-002; Eigentümerwechsel ist der Übertrag mit bestehender Nummer, die Abmeldung läuft als Löschung (UC-009) plus Neuantrag (UC-003) mit neuer Nummer |
+| Neuer Eigner | Beziehung | Nein | Nur bei Eigentümerwechsel; hat ein Konto (UC-008 BR-005) |
 
 ## Inspektion
 | Attribute | Type | Required | Validation rule |
@@ -105,17 +106,19 @@ erDiagram
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | Art | Aufzählung (positiv, negativ) | Ja | |
+| Vorlage | Aufzählung (Erstzulassung positiv, Erstzulassung negativ, Änderung/Löschung) | Ja | Änderung, Löschung, Nachprüfung, Nachinspektion und Nachkontrolle verwenden die Vorlage Änderung/Löschung |
 | Datum | Datum | Ja | |
 | Begründung | Text | Ja | |
 | Rechtsmittelbelehrung | Text | Ja | Standardtext der Vorlage |
-| Versandart | Aufzählung (Mail mit Signatur, Einschreiben) | Ja | Positive Verfügung per Mail mit Signatur, negative per Einschreiben (C-003) |
+| Versandart | Aufzählung (Mail mit Signatur, Einschreiben) | Ja | Positive Verfügung per Mail mit Signatur, negative sowie Löschung von Amtes wegen oder auf Antrag des Inspektors per Einschreiben (C-003, UC-009) |
+| Rechtskraft am | Datum | Nein | Von der Zulassungsstelle erfasst; bei Löschung Zeitpunkt der Löschung (UC-009) |
 
 ## Rechnung
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Betrag | Betrag in CHF | Ja | Aus Gebührentarif, Stundensatz beziehungsweise C-002 |
+| Betrag | Betrag in CHF | Ja | Aus Gebührentarif, Stundensatz beziehungsweise Pauschale (C-002) |
 | Fällig am | Datum | Ja | Von der Zulassungsstelle erfasst: Rechtskraft der Verfügung plus 30 Tage (C-001) |
-| Grundlage | Aufzählung (Zulassung, Änderung, Inspektion) | Ja | |
+| Grundlage | Aufzählung (Zulassung, Änderung, Löschung, Inspektion) | Ja | Inspektion: Aufwand zuzüglich Pauschale (UC-004 BR-004) |
 | An SAP gemeldet am | Datum | Nein | Gesetzt durch den Abendlauf (NFR-001) |
 
 ## Zustellnachweis
@@ -143,9 +146,10 @@ erDiagram
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | UID | UUID | Ja | Vom System vergeben, unveränderlich, eindeutig |
-| Mail | Text | Ja | Eindeutig; einzige technisch verpflichtende Angabe (C-009); eine Person mit mehreren Rollen hat ein Hauptdossier mit derselben Mail |
+| Mail | Text | Ja | Eindeutig; einzige technisch verpflichtende Angabe (C-009); eine Person mit mehreren Rollen hat ein Hauptdossier mit derselben Mail; Wechsel der Mailadresse ausserhalb der Spezifikation |
 | Name | Text | Nein | Fachlich Pflicht für Eigner (UC-001 BR-002) |
 | Adresse | Text | Nein | Fachlich Pflicht für Eigner (UC-001 BR-002) |
+| Telefonnummer | Text | Nein | Nur Angabe; Rückrufe finden ausserhalb der Anwendung statt (C-011) |
 
 ## Sub-Dossier
 | Attribute | Type | Required | Validation rule |
@@ -162,7 +166,7 @@ erDiagram
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
 | Rolle | Beziehung zum Hauptdossier | Ja | Besteht mit dem Sub-Dossier Inspektor-Administration |
-| Seen | Beziehung | Nein | Null bis mehrere zugeteilte Seen, zugeordnet durch die Zulassungsstelle; ohne See keine Zuweisung von Schiffen (UC-003 BR-003) |
+| Seen | Beziehung | Nein | Null bis mehrere zugeteilte Seen, zugeordnet durch die Zulassungsstelle; ohne See keine Zuweisung von Schiffen (UC-003 BR-003); Entzug eines Sees ohne Systemprüfung (UC-011 BR-003) |
 
 ## See
 | Attribute | Type | Required | Validation rule |

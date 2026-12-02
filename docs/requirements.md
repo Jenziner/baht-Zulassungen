@@ -13,7 +13,7 @@
 - **FR-010:** Als Eigner möchte ich meine Zulassung per Mail selbständig löschen lassen können, damit mein Schiff nicht mehr geführt wird.
 - **FR-011:** Als Zulassungsstelle möchte ich Zulassungen von Amtes wegen löschen, wenn die Inspektion abgelaufen ist, damit nur geprüfte Schiffe zugelassen bleiben.
 - **FR-012:** Als Inspektor möchte ich per Mail die Löschung beantragen, wenn ein Schiff nicht mehr verkehrstauglich ist, damit es nicht weiter im Verkehr bleibt.
-- **FR-013:** Als BAHT möchte ich den Hafen bei Zulassung, Ablehnung und Löschung benachrichtigen, damit er weiss, welche Schiffe an seiner Anlegestelle liegen dürfen und das Schild einziehen kann.
+- **FR-013:** Als BAHT möchte ich den Hafen bei Zulassung, Ablehnung und Löschung sowie bei einem Hafen- oder Seewechsel benachrichtigen, damit er weiss, welche Schiffe an seiner Anlegestelle liegen dürfen und das Schild einziehen kann.
 - **FR-014:** Als BAHT möchte ich periodische Nachprüfungen automatisch auslösen und den Eigner zur Terminplanung mit dem Inspektor auffordern, damit zugelassene Schiffe regelmässig geprüft werden.
 - **FR-015:** Als Inspektor möchte ich bei gravierenden Beanstandungen per Mail eine Nachinspektion nach einem Jahr beantragen, damit Mängel zeitnah erneut geprüft werden.
 - **FR-016:** Als Zulassungsstelle möchte ich mit jeder Verfügung eine Rechnung versenden, damit die Gebühr geschuldet ist.
@@ -26,7 +26,7 @@
 - **FR-023:** Als Eigner und als Inspektor möchte ich nach jeder Änderung meiner Daten die aktuelle Dokumentation per Mail erhalten, damit ich den erfassten Stand prüfen kann.
 - **FR-024:** Als Zulassungsstelle möchte ich bei unvollständigen Angaben das System den Absender per Mail um die fehlenden Angaben bitten lassen, damit ich sie nach Eingang der Antwort nachtragen kann.
 - **FR-025:** Als Inspektor möchte ich mit einer Mail an zulassung@baht.ch mein Konto eröffnen lassen, damit die Zulassungsstelle mir Schiffe der mir zugeteilten Seen zuweisen kann.
-- **FR-026:** Als Eigner und als Inspektor möchte ich Änderungen meiner Kontodaten, zum Beispiel eine neue Adresse oder andere Seen, per Mail melden, damit meine Daten aktuell bleiben.
+- **FR-026:** Als Eigner und als Inspektor möchte ich Änderungen meiner Kontodaten, zum Beispiel eine neue Adresse, eine Telefonnummer oder andere Seen, per Mail melden, damit meine Daten aktuell bleiben.
 
 ## Non-functional requirements
 - **NFR-001:** Die Anwendung übermittelt jeden Abend um 18:00 Uhr einen Report mit Debitoren- und Rechnungsdaten an SAP. Daten, die nach dem Lauf gesichert werden, sind im nächsten Lauf enthalten.
@@ -34,8 +34,8 @@
 
 ## Constraints
 - **C-001:** Die Rechnung ist innert 30 Tagen nach Rechtskraft der Verfügung zu bezahlen; Inkasso, Mahnwesen und das Stoppen der Frist bei einer Einsprache liegen in SAP.
-- **C-002:** Die Gebühr der Zulassung richtet sich nach Gewicht und Klasse des Schiffs (Motorboot, Segelboot); Änderungen kosten pauschal CHF 50.00; Inspektionen werden nach Stundenaufwand verrechnet (Stundensatz und Gebühren gemäss C-012).
-- **C-003:** Die positive Verfügung trägt eine elektronische Signatur (PDF) und wird in der Regel per Mail versendet; die negative Verfügung wird per Einschreiben versendet.
+- **C-002:** Die Gebühr der Zulassung richtet sich nach Gewicht und Klasse des Schiffs (Motorboot, Segelboot). Änderungen und Löschungen kosten pauschal CHF 50.00. Inspektionen werden nach Stundenaufwand verrechnet; bei Nachprüfung, Nachinspektion und Nachkontrolle kommt die Pauschale von CHF 50.00 für den administrativen Aufwand hinzu (Stundensatz und Gebühren gemäss C-012).
+- **C-003:** Die positive Verfügung trägt eine elektronische Signatur (PDF) und wird in der Regel per Mail versendet; die negative Verfügung wird per Einschreiben versendet. Eine Löschung von Amtes wegen oder auf Antrag des Inspektors wird per Einschreiben versendet.
 - **C-004:** Die Nachprüfung findet in der Regel alle 2 Jahre statt; bei gravierenden Beanstandungen kann der Inspektor sie nach 1 Jahr beantragen; der Eigner plant sie innert 3 Monaten nach der Aufforderung.
 - **C-005:** Das Einspracheverfahren und die Kapitänszulassung sind nicht Teil der Anwendung.
 - **C-006:** Zehn Jahre nach der Löschung wird das Sub-Dossier des Schiffs ins Archiv verschoben; das Archiv ist ausserhalb der Anwendung und wird vom Archiv verwaltet.
@@ -45,3 +45,4 @@
 - **C-010:** Die Zulassungsstelle erfasst die Angaben aus eingehenden Mails manuell. Eine Automatisierung (zum Beispiel mit KI) ist ein späterer Ausbauschritt und nicht Teil dieser Spezifikation.
 - **C-011:** Rückrufe und Telefonate finden ausserhalb der Anwendung statt und werden nicht erfasst.
 - **C-012:** Gebühren und Stundensatz sind in einer Verordnung für alle gleich festgelegt und werden als konfigurative Werte hinterlegt.
+- **C-013:** Führt der Eigner die Nachprüfung nicht fristgerecht durch, verliert das Schiff juristisch die Zulassung. Das System löst nichts aus und informiert weder Inspektor noch Hafen. Kontrollen vor Ort sind nicht Teil der Zulassung (andere Sektion).

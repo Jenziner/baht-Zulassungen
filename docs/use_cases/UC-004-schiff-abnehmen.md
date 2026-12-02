@@ -9,11 +9,11 @@
 **Goal:** Die Zulassungsstelle erfasst das Ergebnis einer Abnahme aus der Mail des zugewiesenen Inspektors, damit sie über den Antrag verfügen kann oder die Behebung von Mängeln verfolgt wird.
 **Trigger:** Eine Mail des zugewiesenen Inspektors mit dem Ergebnis einer Abnahme trifft bei zulassung@baht.ch ein.
 **Status:** Approved
-**Requirements:** [FR-004, FR-005, FR-015, FR-023, C-002, C-004, C-008, C-009, C-010](../requirements.md)
+**Requirements:** [FR-004, FR-005, FR-014, FR-015, FR-016, FR-023, C-001, C-002, C-003, C-004, C-008, C-009, C-010, C-012](../requirements.md)
 
 ## Preconditions
 
-- Ein Antrag im Status «in Inspektion» mit zugewiesenem Inspektor besteht (UC-003).
+- Ein Antrag im Status «in Inspektion» mit dem zugewiesenen Inspektor besteht (UC-003 oder UC-010).
 
 ## Main Success Scenario
 
@@ -51,6 +51,17 @@
 1. Das System sendet dem Eigner per Mail die Liste der Mängel mit den Fristen zur Behebung.
 2. Use case continues at step 5.
 
+### A4: Nachprüfung, Nachinspektion oder Nachkontrolle
+
+**Trigger:** Die Art der Inspektion ist periodische Nachprüfung, Nachinspektion oder Nachkontrolle (step 4)
+**Flow:**
+
+1. Das System führt in der Zulassung «Nächste Inspektion fällig am» aus dem Datum im Abnahmeprotokoll nach, sofern das Protokoll ein Datum enthält.
+2. Das System erzeugt die Verfügung aus der Vorlage «Änderung/Löschung» mit Rechtsmittelbelehrung und die Rechnung über die Pauschale CHF 50.00 plus den Aufwand (BR-004).
+3. Die Zulassungsstelle erfasst die Frist der Rechnung, signiert die Verfügung elektronisch und legt sie ab.
+4. Das System sendet dem Eigner per Mail die Verfügung mit der Rechnung, legt den Zustellnachweis im Sub-Dossier Schiff ab und setzt den Antrag auf «entschieden».
+5. Use case continues at step 5.
+
 ## Postconditions
 
 ### Success Postconditions
@@ -59,7 +70,8 @@
 - Jeder Mangel hat eine Frist «Behebung bis».
 - Die Mail liegt im Sub-Dossier Schiff.
 - Der Inspektor hat eine Bestätigung erhalten, und bei Mängeln hat der Eigner die Mängelliste erhalten.
-- Liegt ein Antrag des Inspektors vor, kann die Zulassungsstelle darüber in UC-006 verfügen. Löschung und Ablehnung nach Mängeln entscheidet sie nach eigenem Ermessen; das System löst nichts aus.
+- Bei einer Erstabnahme kann die Zulassungsstelle über den Antrag in UC-006 verfügen. Löschung und Ablehnung nach Mängeln entscheidet sie nach eigenem Ermessen (UC-009); das System löst nichts aus.
+- Bei Nachprüfung, Nachinspektion oder Nachkontrolle sind das Datum der nächsten Inspektion nachgeführt und Verfügung und Rechnung zugestellt.
 
 ### Failure Postconditions
 
@@ -79,3 +91,7 @@ Zu jedem Mangel gehört eine Bemerkung (siehe [entity_model.md](../entity_model.
 ### BR-003: Frist zur Behebung
 
 Die Frist zur Behebung eines Mangels beträgt 30 Tage ab dem Datum der Inspektion (C-008).
+
+### BR-004: Abrechnung bei Nachprüfung
+
+Bei Nachprüfung, Nachinspektion und Nachkontrolle wird der Aufwand (Stunden mal Stundensatz) zuzüglich der Pauschale von CHF 50.00 für den administrativen Aufwand verrechnet (C-002, C-012). Die Erstabnahme wird mit der Verfügung in UC-006 abgerechnet.
