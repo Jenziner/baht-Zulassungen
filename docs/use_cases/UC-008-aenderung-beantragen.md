@@ -25,7 +25,7 @@
 5. Das System erzeugt die Verfügung aus der Vorlage «Änderung/Löschung» mit Rechtsmittelbelehrung und die Rechnung über die Pauschale CHF 50.00 (BR-003).
 6. Die Zulassungsstelle erfasst die Frist der Rechnung, signiert die Verfügung elektronisch und legt sie ab.
 7. Das System sendet dem Eigner per Mail die Verfügung mit der Rechnung und der Bestätigung der erfassten Daten, legt den Zustellnachweis im Sub-Dossier Schiff ab und setzt den Antrag auf «entschieden».
-8. Bei einem Hafenwechsel informiert das System den bisherigen und den neuen Hafen per Mail (BR-004).
+8. Bei einem Hafenwechsel oder Seewechsel informiert das System den bisherigen und den neuen Hafen per Mail (BR-004).
 
 ## Alternative Flows
 
@@ -66,8 +66,7 @@
 3. Das System ordnet die neue Zulassungsnummer zu, sperrt die alte Nummer für 5 Jahre und reserviert sie für den Eigner (FR-018).
 4. Die Zulassungsstelle weist dem Schiff den Inspektor des neuen Sees neu zu.
 5. Das System leert «Ausgegeben am», damit neuer Zulassungsausweis und neues Schild ausgegeben werden können (UC-007).
-6. Das System informiert den bisherigen und den neuen Hafen per Mail.
-7. Use case continues at step 5.
+6. Use case continues at step 5.
 
 ## Postconditions
 

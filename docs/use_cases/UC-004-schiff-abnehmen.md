@@ -13,7 +13,7 @@
 
 ## Preconditions
 
-- Ein Antrag im Status «in Inspektion» mit dem zugewiesenen Inspektor besteht (UC-003 oder UC-010).
+- Ein Antrag im Status «in Inspektion» mit dem zugewiesenen Inspektor besteht (UC-003, UC-005 oder UC-010).
 
 ## Main Success Scenario
 
