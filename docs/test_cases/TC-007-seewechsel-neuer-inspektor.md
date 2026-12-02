@@ -3,7 +3,7 @@
 **Test Case ID:** TC-007
 **Goal:** Ein Schiff wechselt an einen anderen See, erhält eine neue Nummer und einen neuen Inspektor, und die Nachprüfung geht an den neuen Inspektor.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster, Inspektor Peter Keller) ist aktiv. Hafen Zug am Zugersee (Kürzel ZUG) mit «Steg 3» ist als Stammdatum erfasst.
 

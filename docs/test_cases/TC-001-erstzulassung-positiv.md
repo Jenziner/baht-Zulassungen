@@ -3,7 +3,7 @@
 **Test Case ID:** TC-001
 **Goal:** Ein Eigner erhält für sein Schiff die Zulassung und übernimmt Zulassungsausweis und Schild im Amt.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 | # | Step | Description | Test data | Use case |
 |---|---|---|---|---|

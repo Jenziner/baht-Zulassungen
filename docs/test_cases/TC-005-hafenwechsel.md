@@ -3,7 +3,7 @@
 **Test Case ID:** TC-005
 **Goal:** Ein Eigner wechselt die Anlegestelle in einen anderen Hafen am selben See, und beide Häfen werden informiert.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster, Anlegestelle «Steg B, Platz 14» im Hafen Wollishofen) ist aktiv.
 

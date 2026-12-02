@@ -3,7 +3,7 @@
 **Test Case ID:** TC-006
 **Goal:** Ein Schiff geht mit bestehender Nummer auf einen neuen Eigner über, und nur der neue Eigner erhält den neuen Zulassungsausweis.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster) ist aktiv, Zulassungsausweis und Schild sind ausgegeben.
 
