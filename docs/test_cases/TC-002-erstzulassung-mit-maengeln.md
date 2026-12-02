@@ -3,7 +3,7 @@
 **Test Case ID:** TC-002
 **Goal:** Ein Schiff wird trotz Mängeln erstzugelassen, der Eigner meldet die Behebung, und der Inspektor schliesst die Mängel in einer Nachkontrolle ab.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Konten von Anna Muster (Eigner) und Peter Keller (Inspektor, See Zürichsee) bestehen (TC-001 Schritte 1 und 2).
 

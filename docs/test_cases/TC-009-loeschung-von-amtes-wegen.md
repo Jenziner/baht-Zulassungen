@@ -3,7 +3,7 @@
 **Test Case ID:** TC-009
 **Goal:** Die Zulassungsstelle löscht eine Zulassung von Amtes wegen per Einschreiben, und der Zustellnachweis wird genau einmal abgelegt.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster) ist aktiv; die Inspektion ist abgelaufen; zum Schiff sind keine Anträge offen.
 

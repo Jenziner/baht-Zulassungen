@@ -3,7 +3,7 @@
 **Test Case ID:** TC-004
 **Goal:** Das System löst die Nachprüfung genau einmal aus, und der feste Inspektor schliesst sie ab.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster) ist aktiv, die nächste Inspektion ist fällig am 15.03.2029, der Inspektor am Schiff ist Peter Keller.
 

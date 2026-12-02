@@ -3,7 +3,7 @@
 **Test Case ID:** TC-008
 **Goal:** Eine Zulassung wird auf Antrag des Eigners gelöscht, die Nummer bleibt gesperrt, und ein anderer Eigner erhält sie nicht.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Zulassung ZUR-00001 (Schiff «Seestern», Eigner Anna Muster) ist aktiv; zum Schiff sind keine Anträge offen. Marc Beispiel hat ein Eigner-Konto, Peter Keller ist Inspektor am Zürichsee.
 

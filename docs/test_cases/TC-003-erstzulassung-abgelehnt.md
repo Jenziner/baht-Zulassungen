@@ -3,7 +3,7 @@
 **Test Case ID:** TC-003
 **Goal:** Ein Zulassungsantrag wird nach negativer Abnahme per Einschreiben abgelehnt, und die Zustellung ist belegt.
 **Source:** Kein BPMN; abgeleitet aus den Use Cases
-**Status:** Draft
+**Status:** Approved
 
 Ausgangslage: Die Konten von Anna Muster (Eigner) und Peter Keller (Inspektor, See Zürichsee) bestehen.
 
