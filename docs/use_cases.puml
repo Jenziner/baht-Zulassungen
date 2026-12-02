@@ -1,15 +1,15 @@
 @startuml Use Cases Overview
 left to right direction
 
+actor "Zulassungsstelle" as zulassungsstelle
 actor "Eigner" as eigner
 actor "Inspektor" as inspektor
-actor "Zulassungsstelle" as zulassungsstelle
 actor "Zeitgeber" as zeitgeber
 actor "Hafen" as hafen
 
 rectangle "BAHT Schiffszulassung" {
-    usecase "UC-001\nKonto eröffnen" as UC001
-    usecase "UC-002\nAnmelden" as UC002
+    usecase "UC-001\nEigner-Konto eröffnen" as UC001
+    usecase "UC-002\nInspektor-Konto eröffnen" as UC002
     usecase "UC-003\nZulassung beantragen" as UC003
     usecase "UC-004\nSchiff abnehmen" as UC004
     usecase "UC-005\nMangelbehebung melden" as UC005
@@ -20,19 +20,24 @@ rectangle "BAHT Schiffszulassung" {
     usecase "UC-010\nNachprüfung auslösen" as UC010
 }
 
-eigner --> UC001
-eigner --> UC002
-eigner --> UC003
-eigner --> UC005
-eigner --> UC008
-inspektor --> UC002
-inspektor --> UC004
+zulassungsstelle --> UC001
 zulassungsstelle --> UC002
+zulassungsstelle --> UC003
+zulassungsstelle --> UC004
+zulassungsstelle --> UC005
 zulassungsstelle --> UC006
 zulassungsstelle --> UC007
+zulassungsstelle --> UC008
 zulassungsstelle --> UC009
 zeitgeber --> UC010
+UC001 --> eigner
+UC002 --> inspektor
+UC003 --> eigner
+UC004 --> inspektor
+UC005 --> eigner
+UC006 --> eigner
 UC006 --> hafen
+UC008 --> eigner
 UC009 --> hafen
 
 @enduml

@@ -129,18 +129,18 @@ erDiagram
 ## Eigner
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Name | Text | Ja | |
-| Adresse | Text | Ja | |
-| Mail | Text | Ja | |
-| Mobilnummer | Text | Nein | Pflicht, wenn der Kanal SMS gewählt ist |
-| Kanal Einmalcode | Aufzählung (Mail, SMS) | Ja | |
+| UID | UUID | Ja | Vom System vergeben, unveränderlich, eindeutig |
+| Mail | Text | Ja | Eindeutig; einzige technisch verpflichtende Angabe (C-009) |
+| Name | Text | Nein | Fachlich Pflicht für die Zulassung (UC-003) |
+| Adresse | Text | Nein | Fachlich Pflicht für die Zulassung (UC-003) |
 
 ## Inspektor
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Name | Text | Ja | |
-| Mail | Text | Ja | |
-| See | Beziehung | Ja | Genau ein zugeteilter See |
+| UID | UUID | Ja | Vom System vergeben, unveränderlich, eindeutig |
+| Mail | Text | Ja | Eindeutig (C-009) |
+| Name | Text | Nein | Fachlich Pflicht |
+| See | Beziehung | Ja | Genau ein zugeteilter See; Zuordnung durch die Zulassungsstelle |
 
 ## See
 | Attribute | Type | Required | Validation rule |
@@ -164,7 +164,7 @@ erDiagram
 ## Dokument
 | Attribute | Type | Required | Validation rule |
 |---|---|---|---|
-| Typ | Aufzählung (Zulassungsausweis, Schild, Verfügung, Rechnung, Zustellnachweis, Abnahmeprotokoll, Werftbericht) | Ja | |
+| Typ | Aufzählung (Zulassungsausweis, Schild, Verfügung, Rechnung, Zustellnachweis, Abnahmeprotokoll, Werftbericht, Mail) | Ja | Mail: eingegangene und gesendete Mails werden im Dossier abgelegt |
 | Erstellt am | Datum | Ja | |
 
 ## Dossier

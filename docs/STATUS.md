@@ -2,23 +2,23 @@
 
 **System:** BAHT Schiffszulassung
 **Mode:** Greenfield
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ## Artifacts
 
 | Artifact | File | Status | Approved on |
 |---|---|---|---|
-| Vision | docs/vision.md | Approved | 2026-12-01 |
-| Requirements | docs/requirements.md | Approved (FR-022 und C-008 nachgetragen am 2026-12-01) | 2026-12-01 |
-| Entity model | docs/entity_model.md | Approved | 2026-12-01 |
-| Use case diagram | docs/use_cases.puml | Approved (ohne gerenderte PNG-Datei) | 2026-12-01 |
+| Vision | docs/vision.md | Approved (Zugang nur per Mail, geändert am 2026-12-02) | 2026-12-02 |
+| Requirements | docs/requirements.md | Approved (FR-022 und C-008 am 2026-12-01; Zugang per Mail am 2026-12-02) | 2026-12-02 |
+| Entity model | docs/entity_model.md | Approved (Eigner, Inspektor, Dokument geändert am 2026-12-02) | 2026-12-02 |
+| Use case diagram | docs/use_cases.puml | Approved (ohne gerenderte PNG-Datei; geändert am 2026-12-02) | 2026-12-02 |
 
 ## Use cases
 
 | ID | Name | Status | Approved on | Open points |
 |---|---|---|---|---|
-| UC-001 | Konto eröffnen | Not started | | |
-| UC-002 | Anmelden | Not started | | Sichtbarkeit je Rolle (FR-019 bis FR-021) als Business Rule |
+| UC-001 | Eigner-Konto eröffnen | Not started | | |
+| UC-002 | Inspektor-Konto eröffnen | Not started | | |
 | UC-003 | Zulassung beantragen | Not started | | Inspektor-Zuweisung nach See; Seekürzel der Nummer |
 | UC-004 | Schiff abnehmen | Not started | | Folgen von Mängeln nach Fristablauf; Löschantrag und Nachinspektion als Ergebnis |
 | UC-005 | Mangelbehebung melden | Not started | | |
@@ -42,9 +42,14 @@
 - Seekürzel der Nummer: Bezug zum See der Anlegestelle zum Zeitpunkt des Antrags bestätigen (Teil B/D). (type: open question)
 - Folgen eines schweren Mangels: 30 Tage Behebungsfrist, bei Erfolg keine Ablehnung (C-008); Ablauf nach Fristablauf im Use Case Teil C klären. (type: open question)
 - Gebührentarif: 3 Gewichtsstufen je Klasse; Beträge noch nicht geliefert. (type: open question)
-- Bezugsort und Berechnung von Sonnenaufgang/Sonnenuntergang für NFR-002 klären (Spec-Review). (type: open question)
+- Zugang nur per Mail (vom Benutzer entschieden am 2026-12-02): Eigner und Inspektor haben keinen Zugang zur Anwendung und kommunizieren nur per Mail mit zulassung@baht.ch. Die Zulassungsstelle ist die einzige Anwenderrolle und erfasst manuell. Siehe C-009 bis C-011. (type: decision)
+- UC-002 «Anmelden» entfällt; die ID UC-002 wird für «Inspektor-Konto eröffnen» verwendet. UC-001 heisst «Eigner-Konto eröffnen». Die Zuordnung des Inspektors zu einem See macht die Zulassungsstelle. (type: decision)
+- FR-002, FR-019 und FR-020 sind Obsolete; Sichtbarkeit je Rolle entfällt (nur Sicht der Zulassungsstelle, FR-021). (type: decision)
+- Konto: Die erste Mail eröffnet das Konto sofort; nur die Mailadresse ist technisch verpflichtend, die UID (UUID) vergibt das System. Fehlende fachliche Angaben fragt das System per Mail nach (FR-024). Rückrufe finden ausserhalb der Anwendung statt. (type: decision)
+- Nach jeder Änderung sendet das System die Dokumentation (Bestätigung der erfassten Daten, nicht die Verfügung) an Eigner beziehungsweise Inspektor (FR-023). Mailverkehr wird als Dokument im Dossier abgelegt. (type: decision)
+- NFR-002 gilt nur noch für die Zulassungsstelle; der Bezugsort für Sonnenaufgang entfällt. (type: decision)
+- Auswirkungen der Mail-Umstellung auf UC-003 bis UC-010: Primary Actor ist die Zulassungsstelle; Eigner und Inspektor sind Secondary Actors (Mail). Bei jedem Use Case prüfen. (type: open question)
 - Use-Case-Zuschnitt: 10 Use Cases (mehr als die Faustregel 4 bis 8) bewusst gewählt wegen mehrerer Akteure und zeitgesteuertem Fall; Benutzer einverstanden am 2026-12-01. (type: decision)
-- Anmelden ist ein eigener Use Case (UC-002); Einsehen der Schiffe je Rolle ist Teil davon. (type: decision)
 - Löschung: Ein Use Case (UC-009) mit Primary Actor Zulassungsstelle, da juristisch immer das Amt löscht. Auslöser sind Löschanträge: vom Eigner (UC-008), vom Inspektor (Ergebnis von UC-004) und von Amtes wegen bei abgelaufener Inspektion (UC-010). Das Amt erhält eine Liste der Löschanträge vom System. Eigner-Anträge werden nicht hinterfragt; beim Inspektor prüft das Amt die Begründung. (type: decision)
 - UC-010 läuft zeitgesteuert (nächtlicher Batch nach Fälligkeit); Primary Actor Zeitgeber. (type: decision)
 - Automatische Zuweisung des Inspektors nach See: Business Rule im Use Case «Zulassung beantragen». (type: decision)
@@ -56,4 +61,4 @@
 
 ## Next session
 
-Foundation (Teil A) abgeschlossen, sobald der PR spec/foundation-2 gemergt ist. Danach: Teil B (UC-001 bis UC-003), Teil C (UC-004 bis UC-007), Teil D (UC-008 bis UC-010), Teil E (Test Cases und Spec-Review). Start-Prompts je Teil nach Merge des Vorgängers.
+PR spec/foundation-3 mergen (nach Bestätigung des Benutzers). Danach Teil B (UC-001 Eigner-Konto eröffnen, UC-002 Inspektor-Konto eröffnen, UC-003 Zulassung beantragen) im selben Chat auf Branch spec/uc-001-003. Danach Teil C (UC-004 bis UC-007), Teil D (UC-008 bis UC-010), Teil E (Test Cases und Spec-Review). Start-Prompts je Teil nach Merge des Vorgängers.
