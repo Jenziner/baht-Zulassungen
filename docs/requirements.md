@@ -17,7 +17,7 @@
 - **FR-014:** Als BAHT möchte ich periodische Nachprüfungen automatisch auslösen und den Eigner zur Terminplanung mit dem Inspektor auffordern, damit zugelassene Schiffe regelmässig geprüft werden.
 - **FR-015:** Als Inspektor möchte ich bei gravierenden Beanstandungen per Mail eine Nachinspektion nach einem Jahr beantragen, damit Mängel zeitnah erneut geprüft werden.
 - **FR-016:** Als Zulassungsstelle möchte ich mit jeder Verfügung eine Rechnung versenden, damit die Gebühr geschuldet ist.
-- **FR-017:** Als BAHT möchte ich Zustellnachweise im Dossier ablegen, damit die Zustellung der Verfügungen belegt ist.
+- **FR-017:** Als BAHT möchte ich Zustellnachweise im Sub-Dossier des Schiffs ablegen, damit die Zustellung der Verfügungen belegt ist.
 - **FR-018:** Als BAHT möchte ich eine gelöschte Zulassungsnummer für 5 Jahre sperren, damit derselbe Eigner sie später wieder erhalten kann.
 - **FR-019:** Obsolete (Eigner haben keinen Zugang zur Anwendung, siehe C-009).
 - **FR-020:** Obsolete (Inspektoren haben keinen Zugang zur Anwendung, siehe C-009).
@@ -25,7 +25,8 @@
 - **FR-022:** Als Eigner möchte ich die Behebung eines Mangels per Mail melden und bei einem schweren Mangel den Werftbericht beilegen, damit der Inspektor das Schiff abschliessend beurteilen kann.
 - **FR-023:** Als Eigner und als Inspektor möchte ich nach jeder Änderung meiner Daten die aktuelle Dokumentation per Mail erhalten, damit ich den erfassten Stand prüfen kann.
 - **FR-024:** Als Zulassungsstelle möchte ich bei unvollständigen Angaben das System den Absender per Mail um die fehlenden Angaben bitten lassen, damit ich sie nach Eingang der Antwort nachtragen kann.
-- **FR-025:** Als Inspektor möchte ich mit einer Mail an zulassung@baht.ch mein Konto eröffnen lassen, damit die Zulassungsstelle mir Schiffe meines Sees zuweisen kann.
+- **FR-025:** Als Inspektor möchte ich mit einer Mail an zulassung@baht.ch mein Konto eröffnen lassen, damit die Zulassungsstelle mir Schiffe der mir zugeteilten Seen zuweisen kann.
+- **FR-026:** Als Eigner und als Inspektor möchte ich Änderungen meiner Kontodaten, zum Beispiel eine neue Adresse oder andere Seen, per Mail melden, damit meine Daten aktuell bleiben.
 
 ## Non-functional requirements
 - **NFR-001:** Die Anwendung übermittelt jeden Abend um 18:00 Uhr einen Report mit Debitoren- und Rechnungsdaten an SAP. Daten, die nach dem Lauf gesichert werden, sind im nächsten Lauf enthalten.
@@ -37,7 +38,7 @@
 - **C-003:** Die positive Verfügung trägt eine elektronische Signatur (PDF) und wird in der Regel per Mail versendet; die negative Verfügung wird per Einschreiben versendet.
 - **C-004:** Die Nachprüfung findet in der Regel alle 2 Jahre statt; bei gravierenden Beanstandungen kann der Inspektor sie nach 1 Jahr beantragen; der Eigner plant sie innert 3 Monaten nach der Aufforderung.
 - **C-005:** Das Einspracheverfahren und die Kapitänszulassung sind nicht Teil der Anwendung.
-- **C-006:** Zehn Jahre nach der Löschung wird das Dossier ins Archiv verschoben; das Archiv ist ausserhalb der Anwendung und wird vom Archiv verwaltet.
+- **C-006:** Zehn Jahre nach der Löschung wird das Sub-Dossier des Schiffs ins Archiv verschoben; das Archiv ist ausserhalb der Anwendung und wird vom Archiv verwaltet.
 - **C-007:** Daten zum Eigner und zu den Inspektionen sind geschützt. Eigner und Inspektoren haben keinen Zugang zur Anwendung. Auskünfte zu einzelnen Angaben der Zulassung an Dritte erfolgen auf Anfrage ausserhalb der Anwendung (kein Zugriff für die Öffentlichkeit).
 - **C-008:** Der Eigner hat für die Behebung eines Mangels 30 Tage Zeit, bei leichtem wie bei schwerem Mangel. Gelingt die Behebung innerhalb dieser Frist, führt der Mangel nicht zur Ablehnung.
 - **C-009:** Eigner und Inspektor kommunizieren ausschliesslich per Mail mit zulassung@baht.ch. Die Absenderadresse gilt als identifiziert. Spam-Abwehr und die Sperrung von Absendern liegen im Mailserver, ausserhalb der Anwendung. ASSUMPTION (bestätigt am 2026-12-02): Es gelangen nur vertrauenswürdige Absender durch.
