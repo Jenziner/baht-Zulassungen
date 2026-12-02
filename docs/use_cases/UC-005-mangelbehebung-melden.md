@@ -14,6 +14,7 @@
 ## Preconditions
 
 - Zum Schiff besteht eine Inspektion mit Mängeln (UC-004).
+- Die Zulassung ist aktiv (UC-006).
 
 ## Main Success Scenario
 
@@ -21,7 +22,7 @@
 2. Das System validates, dass der Absender der Eigner des Schiffs ist (BR-001).
 3. Das System validates, dass zu jedem gemeldeten Prüfpunkt ein Mangel besteht, für den noch keine Mangelmeldung vorliegt (BR-002).
 4. Das System validates, dass bei jedem schweren Mangel der Werftbericht beiliegt (BR-003).
-5. Das System legt je Mangel eine Mangelmeldung an und legt Mail und Berichte im Sub-Dossier Schiff ab.
+5. Das System legt je Mangel eine Mangelmeldung an, legt Mail und Berichte im Sub-Dossier Schiff ab und legt, falls noch keiner besteht, einen Antrag vom Typ «Nachkontrolle» im Status «in Inspektion» mit dem Inspektor des Schiffs an (BR-004).
 6. Das System sendet dem Eigner per Mail eine Bestätigung der erfassten Daten.
 
 ## Alternative Flows
@@ -58,11 +59,13 @@
 
 - Zu jedem gemeldeten Mangel besteht eine Mangelmeldung (Avis Eigner bei leichtem, Werftbericht bei schwerem Mangel).
 - Mail und Berichte liegen im Sub-Dossier Schiff.
+- Ein Antrag «Nachkontrolle» im Status «in Inspektion» besteht (UC-004).
 - Der Eigner hat eine Bestätigung der erfassten Daten erhalten.
 
 ### Failure Postconditions
 
 - Es ist keine Mangelmeldung gespeichert, und die Prüfpunkte bleiben unverändert.
+- Es ist kein Antrag «Nachkontrolle» angelegt.
 - Die Mail ist im Sub-Dossier Schiff abgelegt, oder sie bleibt als nicht zugeordneter Eingang bestehen, bis die Zulassungsstelle sie manuell zuweist.
 
 ## Business Rules
@@ -78,3 +81,7 @@ Eine Mangelmeldung bezieht sich auf einen Prüfpunkt mit Mangel, zu dem noch kei
 ### BR-003: Werftbericht bei schwerem Mangel
 
 Bei einem schweren Mangel gehört ein Werftbericht zur Mangelmeldung, bei einem leichten Mangel genügt der Avis des Eigners (siehe [entity_model.md](../entity_model.md), Mangelmeldung).
+
+### BR-004: Ein offener Antrag Nachkontrolle je Schiff
+
+Je Schiff besteht höchstens ein offener Antrag «Nachkontrolle». Weitere Meldungen führen zu diesem Antrag. Die Nachkontrolle vereinbart der Eigner direkt mit dem Inspektor, das System informiert ihn nicht.

@@ -6,7 +6,7 @@
 **Use Case Name:** Zulassung beantragen
 **Primary Actor:** Zulassungsstelle
 **Secondary Actors:** Eigner (per Mail)
-**Goal:** Die Zulassungsstelle erfasst aus der Mail eines Eigners dessen Zulassungsantrag und weist einen Inspektor zu, damit das Schiff abgenommen werden kann.
+**Goal:** Die Zulassungsstelle erfasst aus der Mail eines Eigners dessen Zulassungsantrag und weist dem Schiff einen Inspektor fest zu, damit das Schiff abgenommen werden kann.
 **Trigger:** Eine Mail eines Eigners mit einem Zulassungsantrag oder mit ergänzten Angaben dazu trifft bei zulassung@baht.ch ein.
 **Status:** Approved
 **Requirements:** [FR-003, FR-023, FR-024, C-009, C-010](../requirements.md)
@@ -22,9 +22,9 @@
 2. Das System validates, dass die Angaben zum Schiff vollständig sind (BR-001).
 3. Das System validates, dass die Anlegestelle zu einem Hafen am gewählten See gehört (BR-002).
 4. Das System legt das Schiff mit seinem Sub-Dossier Schiff im Hauptdossier des Eigners und den Zulassungsantrag mit Status «offen» an und legt die Mail im Sub-Dossier Schiff ab.
-5. Die Zulassungsstelle weist dem Antrag einen Inspektor zu.
+5. Die Zulassungsstelle weist dem Schiff einen Inspektor zu.
 6. Das System validates, dass der Inspektor dem See des Antrags zugeteilt (BR-003) und nicht der Eigner des Schiffs ist (BR-004).
-7. Das System setzt den Antrag auf den Status «in Inspektion» und hält den Inspektor im Antrag fest.
+7. Das System setzt den Antrag auf den Status «in Inspektion» und hält den Inspektor im Antrag und am Schiff fest.
 8. Das System sendet dem Eigner per Mail eine Bestätigung der erfassten Daten.
 
 ## Alternative Flows
@@ -69,7 +69,7 @@
 ### Success Postconditions
 
 - Das Schiff besteht mit seinem Sub-Dossier Schiff im Hauptdossier des Eigners, und die Mail liegt darin.
-- Ein Zulassungsantrag im Status «in Inspektion» besteht mit zugewiesenem Inspektor.
+- Ein Zulassungsantrag im Status «in Inspektion» besteht. Der zugewiesene Inspektor ist im Antrag und am Schiff festgehalten und betreut das Schiff auch bei späteren Anträgen (UC-004, UC-005, UC-010).
 - Der Eigner hat eine Bestätigung der erfassten Daten erhalten.
 - Eine Zulassungsnummer ist noch nicht vergeben (Vergabe bei der positiven Verfügung, UC-006).
 

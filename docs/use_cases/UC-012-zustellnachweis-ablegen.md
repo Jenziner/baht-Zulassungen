@@ -5,14 +5,14 @@
 **Use Case ID:** UC-012
 **Use Case Name:** Zustellnachweis ablegen
 **Primary Actor:** Zulassungsstelle
-**Goal:** Die Zulassungsstelle legt den Zustellnachweis eines Einschreibens im Sub-Dossier Schiff ab, damit die Zustellung der negativen Verfügung belegt ist.
+**Goal:** Die Zulassungsstelle legt den Zustellnachweis eines Einschreibens im Sub-Dossier Schiff ab, damit die Zustellung der Verfügung belegt ist.
 **Trigger:** Ein Zustellnachweis zu einem Einschreiben trifft ein.
 **Status:** Approved
 **Requirements:** [FR-017, C-003, C-010](../requirements.md)
 
 ## Preconditions
 
-- Eine negative Verfügung wurde per Einschreiben versendet (UC-006).
+- Eine Verfügung wurde per Einschreiben versendet (UC-006 A1 oder UC-009 A1).
 
 ## Main Success Scenario
 
