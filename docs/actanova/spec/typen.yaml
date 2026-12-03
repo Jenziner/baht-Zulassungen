@@ -1,0 +1,7 @@
+# docs/actanova/spec/typen.yaml
+# IDs: DT- (Dossiertyp), GA- (Geschaeftsart), PV- (Prozessvorlage)
+# Runde 1: noch keine Typen. FDO-Typen werden in v1.0.0 nicht in typen.yaml gefuehrt, sondern in den ENT.
+dossiertypen: []
+geschaeftsarten: []
+prozessvorlagen: []
+nicht_abgebildet: []
