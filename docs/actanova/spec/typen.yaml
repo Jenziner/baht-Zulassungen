@@ -1,7 +1,65 @@
 # docs/actanova/spec/typen.yaml
 # IDs: DT- (Dossiertyp), GA- (Geschaeftsart), PV- (Prozessvorlage)
-# Runde 1: noch keine Typen. FDO-Typen werden in v1.0.0 nicht in typen.yaml gefuehrt, sondern in den ENT.
-dossiertypen: []
-geschaeftsarten: []
+# FDO-Typen werden in v1.0.0 nicht in typen.yaml gefuehrt, sondern in den ENT (ENT-001 bis ENT-004).
+dossiertypen:
+  - id: DT-001
+    typ: Zulassung
+    bezeichnung: {de: Zulassung, fr: Admission}
+    geschaeftsarten:
+      - {ref: GA-001}
+      - {ref: GA-002}
+      - {ref: GA-003}
+    prozessvorlagen: []
+    quellen: [UC-003, UC-004, UC-005, UC-006, UC-007, UC-012]
+    entscheid: ENT-005
+  - id: DT-002
+    typ: Jahreskontrolle
+    bezeichnung: {de: Jahreskontrolle, fr: Contrôle annuel}
+    geschaeftsarten:
+      - {ref: GA-001}
+      - {ref: GA-002}
+      - {ref: GA-003}
+    prozessvorlagen: []
+    quellen: [UC-010, UC-004, UC-005]
+    entscheid: ENT-005
+  - id: DT-003
+    typ: Aenderung
+    bezeichnung: {de: Änderung, fr: Modification}
+    geschaeftsarten: []
+    prozessvorlagen: []
+    quellen: [UC-008, UC-007, UC-012]
+    entscheid: ENT-005
+  - id: DT-004
+    typ: Loeschung
+    bezeichnung: {de: Löschung, fr: Radiation}
+    geschaeftsarten: []
+    prozessvorlagen: []
+    quellen: [UC-009, UC-012]
+    entscheid: ENT-005
+geschaeftsarten:
+  - id: GA-001
+    typ: Inspektion
+    bezeichnung: {de: Inspektion, fr: Inspection}
+    prozessvorlagen: []
+    quellen: [UC-004, UC-010]
+    entscheid: ENT-006
+  - id: GA-002
+    typ: Nachpruefung
+    bezeichnung: {de: Nachprüfung, fr: Contrôle ultérieur}
+    prozessvorlagen: []
+    quellen: [UC-004]
+    entscheid: ENT-006
+  - id: GA-003
+    typ: Nachkontrolle
+    bezeichnung: {de: Nachkontrolle, fr: Contre-contrôle}
+    prozessvorlagen: []
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-006
 prozessvorlagen: []
-nicht_abgebildet: []
+nicht_abgebildet:
+  - uc: UC-001
+    grund: "Registerpflege direkt im FDO Eigner, kein Geschäft (ENT-007)"
+  - uc: UC-002
+    grund: "Registerpflege direkt im FDO Inspektor, kein Geschäft (ENT-007)"
+  - uc: UC-011
+    grund: "Registerpflege direkt in den FDO Eigner und Inspektor, kein Geschäft (ENT-007)"
