@@ -17,7 +17,7 @@
 
 ## Ausschnitt (Durchstich)
 
-Gesamte UC-Doku (UC-001 bis UC-012), ein Durchstich. Erster Testlauf, Beschränkung auf Dossiertypen und Geschäftsarten in typen.yaml.
+Gesamte UC-Doku (UC-001 bis UC-012), ein Durchstich. Erster Testlauf, Beschränkung auf Dossiertypen und Geschäftsarten in typen.yaml. Fachdaten und Prozesse sind bewusst ausgeklammert (ENT-012, ENT-013).
 
 ## Entscheidungen
 
@@ -31,6 +31,11 @@ Gesamte UC-Doku (UC-001 bis UC-012), ein Durchstich. Erster Testlauf, Beschränk
 | ENT-006 | Geschäftsarten Inspektion, Nachprüfung, Nachkontrolle als Geschäftsvorfälle | Entschieden | 2026-12-03 |
 | ENT-007 | Konto und Kontodaten ohne Typ (Registerpflege) | Entschieden | 2026-12-03 |
 | ENT-008 | Ausgabe und Zustellnachweis in den bestehenden Dossiers | Entschieden | 2026-12-03 |
+| ENT-009 | Mails im Dossier, keine Subdossiers, Mails ohne Dossier in der Mailbox | Entschieden | 2026-12-03 |
+| ENT-010 | Schiff als Stammdatenverknüpfung im Dossier | Entschieden | 2026-12-03 |
+| ENT-011 | Ordnungsposition 9, Aufbewahrung 10 Jahre nach Abschluss je Dossier | Entschieden | 2026-12-03 |
+| ENT-012 | Keine Fachdaten in diesem Testlauf | Entschieden | 2026-12-03 |
+| ENT-013 | Keine Prozesse in diesem Testlauf | Entschieden | 2026-12-03 |
 
 ## Rückfragen
 
@@ -40,15 +45,15 @@ Siehe `rueckfragen.md`. Offene: 0 (RF-001 bis RF-007 beantwortet; UC-Doku bleibt
 
 | ID | Art | Typ-Kürzel | Entscheid | Bereit für and |
 |---|---|---|---|---|
-| DT-001 | Dossiertyp | Zulassung | ENT-005 | nein |
-| DT-002 | Dossiertyp | Jahreskontrolle | ENT-005 | nein |
-| DT-003 | Dossiertyp | Aenderung | ENT-005 | nein |
-| DT-004 | Dossiertyp | Loeschung | ENT-005 | nein |
-| GA-001 | Geschäftsart | Inspektion | ENT-006 | nein |
-| GA-002 | Geschäftsart | Nachpruefung | ENT-006 | nein |
-| GA-003 | Geschäftsart | Nachkontrolle | ENT-006 | nein |
+| DT-001 | Dossiertyp | Zulassung | ENT-005 | ja |
+| DT-002 | Dossiertyp | Jahreskontrolle | ENT-005 | ja |
+| DT-003 | Dossiertyp | Aenderung | ENT-005 | ja |
+| DT-004 | Dossiertyp | Loeschung | ENT-005 | ja |
+| GA-001 | Geschäftsart | Inspektion | ENT-006 | ja |
+| GA-002 | Geschäftsart | Nachpruefung | ENT-006 | ja |
+| GA-003 | Geschäftsart | Nachkontrolle | ENT-006 | ja |
 
-FDO-Typen (Eigner, Inspektor, Schiff, Konfiguration-Schiffszulassung) sind in den ENT festgehalten, nicht in typen.yaml (v1.0.0 kennt nur Dossiertypen und Geschäftsarten).
+FDO-Typen (Eigner, Inspektor, Schiff, Konfiguration-Schiffszulassung) sind in den ENT festgehalten, nicht in typen.yaml (v1.0.0 kennt nur Dossiertypen und Geschäftsarten). Sie sind ohne Fachdaten nicht transportierbar.
 
 ## Lücken im Playbook v1.0.0 (aus dem Testlauf)
 
@@ -56,9 +61,11 @@ FDO-Typen (Eigner, Inspektor, Schiff, Konfiguration-Schiffszulassung) sind in de
 - typen.yaml führt keine FDO-Typen und Fachdaten.
 - Nummernlogik (Sperrfrist, Reservierung) ist nicht abgedeckt (RF-004).
 - ans_check.py meldet eine fehlende typen.yaml als Fehler, obwohl in Runde 0 noch keine Typen existieren.
-- Ordnungsposition ist im Denkmodell genannt, aber nicht in kontext.yaml oder typen.yaml vorgesehen. Sie wird beim Deployment manuell zugewiesen.
-- Aufbewahrungsfrist (10 Jahre nach Abschluss) ist eine Eigenschaft des Dossiers und hat in typen.yaml keinen Platz.
+- Ordnungsposition ist im Denkmodell genannt, aber nicht in kontext.yaml oder typen.yaml vorgesehen. Sie wird beim Deployment manuell zugewiesen (ENT-011).
+- Aufbewahrungsfrist (10 Jahre nach Abschluss) ist eine Eigenschaft des Dossiers und hat in typen.yaml keinen Platz (ENT-011).
+- Stammdatenverknüpfung im Dossier ist nicht beschrieben (ENT-010).
+- Das Playbook sieht einen PR je Runde vor. Die Runden 3 bis 5 wurden hier zusammengefasst.
 
 ## Next session
 
-Runde 3 Struktur: Festhalten, was der Benutzer schon gesagt hat: Mails liegen im Dossier, in dem sie anfallen. Mails ohne Dossier (Konto, nicht zuordenbar) bleiben in der Mailbox. Das Schiff ist eine Stammdatenverknüpfung im Dossier und zeigt auf das FDO. Alle Dossiertypen liegen in der Ordnungsposition 9 (manuelle Zuweisung beim Deployment). Aufbewahrung: 10 Jahre nach Abschluss des Dossiers (RF-007). Dann ENT-009 bis ENT-011 entwerfen. Danach Runde 4 Fachdaten.
+Vorschlag für eine Folgeversion: (1) Erster Import der Transportdateien aus and (Dossiertypen und Geschäftsarten) und Prüfung der Konvention für app_version, export_user und Verknüpfungen Typ-Typ. (2) Fachdaten für Schiff, Eigner, Inspektor, Konfiguration und die Stammdatenverknüpfung (ENT-012). (3) Prozessvorlagen für die vier Dossiertypen (ENT-013). (4) Im ucg-Chat die Anpassungen aus RF-001 bis RF-007 nachführen (Hauptdossier, Sub-Dossier, Nummernlogik, Anlegestellenprüfung, Begriffe, Aufbewahrung). (5) Playbook um die genannten Lücken ergänzen.
