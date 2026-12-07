@@ -17,7 +17,7 @@
 
 ## Ausschnitt (Durchstich)
 
-Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf des KI-Vorgehens mit bewusst vielen Objekten. Arbeit bisher in einem Chat (Schätzung 35 bis 45 Nachrichten); der Benutzer löst die Aufteilung in Teil-Chats an einem sinnvollen Ort aus. Runden 0 bis 2 gemergt (PR 15, 16, 17), Runde 3 (Struktur) entschieden.
+Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf des KI-Vorgehens mit bewusst vielen Objekten. Arbeit bisher in einem Chat; der Benutzer löst die Aufteilung in Teil-Chats an einem sinnvollen Ort aus. Runden 0 bis 3 gemergt (PR 15 bis 18), Runde 4a (Fachdaten der Register) entschieden.
 
 ## Entscheidungen
 
@@ -31,6 +31,8 @@ Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf des KI-Vorgehens 
 | ENT-006 | Ordnungsposition und Aktivierung | Entschieden | 2026-12-07 |
 | ENT-007 | Zusammenhang von Dossier und Register | Entschieden | 2026-12-07 |
 | ENT-008 | Ablage der Dokumente im Dossier | Entschieden | 2026-12-07 |
+| ENT-009 | Registerkarten | Entschieden | 2026-12-07 |
+| ENT-010 | Fachdaten der Register | Entschieden | 2026-12-07 |
 
 ## Rückfragen
 
@@ -40,35 +42,30 @@ Siehe `rueckfragen.md`. Offene: 0 (RF-001 und RF-002 beantwortet). Die Abweichun
 
 | ID | Art | Typ-Kürzel | Entscheid | Bereit für and |
 |---|---|---|---|---|
-| FDOT-001 | Fachdatenobjekttyp | Person | ENT-001 | nein (Fachdaten folgen in Runde 4) |
-| FDOT-002 | Fachdatenobjekttyp | Schiff | ENT-002 | nein (Fachdaten folgen in Runde 4) |
-| FDOT-003 | Fachdatenobjekttyp | Zulassungsnummer | ENT-003 | nein (Fachdaten folgen in Runde 4) |
-| FDOT-004 | Fachdatenobjekttyp | See | ENT-004 | nein (Fachdaten folgen in Runde 4) |
-| FDOT-005 | Fachdatenobjekttyp | Hafen | ENT-004 | nein (Fachdaten folgen in Runde 4) |
-| DT-001 | Dossiertyp | Zulassung | ENT-005 | nein (Fachdaten und Prozess folgen) |
-| DT-002 | Dossiertyp | PeriodischeKontrolle | ENT-005 | nein (Fachdaten und Prozess folgen) |
-| DT-003 | Dossiertyp | Aenderung | ENT-005 | nein (Fachdaten und Prozess folgen) |
-| DT-004 | Dossiertyp | Loeschung | ENT-005 | nein (Fachdaten und Prozess folgen) |
-| GA-001 | Geschäftsart | Inspektion | ENT-005 | nein |
-| GA-002 | Geschäftsart | Nachpruefung | ENT-005 | nein |
-| GA-003 | Geschäftsart | Nachkontrolle | ENT-005 | nein |
-| OP-001 | Ordnungsposition | OP9 (BAHT-9) | ENT-006 | ja (Aktivierung der vier Dossiertypen, Zulassung initial) |
-| VA-001 | Verknüpfungsart | BetroffenesObjekt | ENT-007 | ja |
-| VA-002 | Verknüpfungsart | Geschaeft | ENT-007 | ja |
+| FDOT-001 bis FDOT-005 | Fachdatenobjekttyp | Person, Schiff, Zulassungsnummer, See, Hafen | ENT-001 bis ENT-004 | ja (Fachdaten der Register in Runde 4a) |
+| DT-001 bis DT-004 | Dossiertyp | Zulassung, PeriodischeKontrolle, Aenderung, Loeschung | ENT-005 | nein (Fachdaten und Prozess folgen) |
+| GA-001 bis GA-003 | Geschäftsart | Inspektion, Nachpruefung, Nachkontrolle | ENT-005 | nein |
+| OP-001 | Ordnungsposition | OP9 (BAHT-9) | ENT-006 | ja (Aktivierung, Zulassung initial) |
+| VA-001, VA-002 | Verknüpfungsart | BetroffenesObjekt, Geschaeft | ENT-007 | ja |
+| RK-001, RK-002 | Registerkarte | Zulassung, Stammdaten | ENT-009 | ja |
+| FK-001 bis FK-003 | Fachdaten-Katalog | Klasse, Zulassungsstatus, Loeschgrund | ENT-010 | ja |
+| FD-001 bis FD-026 | Fachdatum | Fachdaten der Register | ENT-010 (und ENT-002, 003, 004) | ja |
 
-## Vorgaben des Benutzers (Stand Runde 3)
+## Vorgaben des Benutzers (Stand Runde 4a)
 
 - Sichtbare Bezeichnungen ohne GeKonf-Präfix SZUL; der Präfix steht nur in Bezeichner und TransportID. Risiko: Namenskollision im gemeinsamen Katalog der Fachdatenobjekttypen.
 - Anlegestelle ist ein Textfeld am Schiff, kein Typ. Hafen wird per Objektzeiger am Schiff geführt.
-- Prüfpunkte werden nicht modelliert (sie stehen im Prüfdokument).
+- Prüfpunkte werden nicht modelliert (sie stehen im Prüfdokument). Die Frist «Behebung bis» wird ein einzelnes Datum am Geschäftsvorfall.
 - Gebührentarif und Stundensatz werden Komponentenkonfiguration (Runde 6; GUID der Komponente liefert der Benutzer).
 - Vier Geschäfte als Hauptdossiers mit eigener Archivfrist und Ablage; keine Subdossiers (ENT-008). Aufbewahrung ist nicht Teil der Spezifikation.
 - Geschäftsarten: Inspektion, Nachprüfung (schwerer Mangel), Nachkontrolle (leichter Mangel), nur bei Zulassung und Periodischer Kontrolle. Inspektion ist initial.
 - Die Nachinspektion der UC-Doku ist die Periodische Kontrolle. Intervall grundsätzlich 2 Jahre, bei gravierenden Mängeln 1 Jahr; der Inspektor kann es wieder auf 2 Jahre anheben.
 - Objektzeiger am Dossier plus generische Stammdatenverknüpfung nur für Schiff und Person; die Verknüpfung wird zunächst von Hand angelegt (ENT-007, Entwicklungsbedarf zurückgestellt).
-- Laufnummer wird von Hand erfasst; Prüfung auf bestehenden Wert als Absicht (Validierung).
+- Mail der Person ist Pflichtfeld. Ja/Nein-Felder sind Pflicht mit Initialwert Falsch. Gewicht in kg. Keine UID (ActaNova vergibt eine GUID).
+- Laufnummer wird von Hand erfasst; Prüfung auf bestehenden Wert als Absicht (Validierung). Aktivierungsbedingungen sind vorerst nicht Teil der Spezifikation.
+- Der Status des Antrags wird ein Fachdatum am Dossier (Runde 4b), damit er auswertbar ist.
 - Nächtlicher Zeitgeber (UC-010) und SAP-Report: offen, Entwicklungsbedarf.
 
 ## Next session
 
-Runde 4 (Fachdaten): Registerkarte mit dem Namen der Hauptaufgabe der GeKonf (zum Beispiel «Zulassung»), Fachdaten je Fachdatenobjekttyp, je Dossiertyp und je Geschäftsart, Kataloge (Klasse, Löschgrund, Status, Befund und weitere), Objektzeiger am Dossier auf Schiff und Person mit Verknüpfung VA-001, Objektzeiger am Schiff auf Hafen, Zulassungsnummer, Eigner und Inspektor. Pflichtfelder zurückhaltend, Aktivierungsbedingungen bevorzugt schreibgeschützt. Validierungsregeln und Dokumentfelder noch nicht spezifizieren. Vor Runde 4 oder 5 Aufteilung in Teil-Chats prüfen (der Benutzer löst sie aus).
+Runde 4b (Fachdaten der Dossiers, Geschäftsvorfälle und Kataloge): Fachdaten je Dossiertyp (Eingereicht am, Schiff, Eigner, Inspektor als Objektzeiger mit Verknüpfung VA-001 für Schiff und Person, Status des Antrags als Katalog, Verfügung mit Art, Versandart, Rechtskraft am, Rechnung mit Betrag, Fällig am, An SAP gemeldet am), Änderung (Änderungsgegenstand, neuer Eigner, neue Anlegestelle, neuer Hafen), Löschung (Löschgrund), je Geschäftsart (Inspektion, Nachprüfung, Nachkontrolle: Inspektor, durchgeführt am, Aufwand in Stunden, Antrag des Inspektors, Befund, Frist Behebung bis, Mangelmeldung). Pflichtfelder zurückhaltend; Verfügungsdokumente sind Dokumentfelder und noch nicht Teil. Danach Runde 5 (Prozesse).

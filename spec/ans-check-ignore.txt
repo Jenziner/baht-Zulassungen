@@ -1,0 +1,14 @@
+# Akzeptierte Warnungen des ans-Checks (Stand Runde 4a). Jede Zeile ist ein Textteil einer Meldung.
+# Objektzeiger auf Fachdatenobjekte ohne Stammdatenverknuepfung: bewusst, die Verknuepfung gilt nur am Dossier (ENT-007)
+FD-005: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-007: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-012: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-013: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-014: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-016: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+FD-026: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
+# Pflichtfeld Mail: bewusst (ENT-010)
+FD-002: Pflichtfeld nur setzen
+# Validierungsregeln: als Absicht festgehalten, noch nicht umgesetzt (ENT-010)
+FD-002: Validierungsregeln werden noch nicht umgesetzt
+FD-024: Validierungsregeln werden noch nicht umgesetzt
