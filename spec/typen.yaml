@@ -57,7 +57,18 @@ geschaeftsarten:
     quellen: [UC-004, UC-005]
     entscheid: ENT-005
 prozessvorlagen: []
-ordnungspositionen: []
+ordnungspositionen:
+  - id: OP-001
+    kuerzel: OP9
+    ziel_id: BAHT-9
+    bezeichnung: 9 Verschiedenes
+    dossiertypen:
+      - {ref: DT-001, initialwert: true}
+      - {ref: DT-002}
+      - {ref: DT-003}
+      - {ref: DT-004}
+    quellen: [UC-003, UC-008, UC-009, UC-010]
+    entscheid: ENT-006
 gruppen: []
 prozesse: []
 registerkarten: []
@@ -91,7 +102,23 @@ fachdatenobjekttypen:
     quellen: [UC-003, UC-006, UC-008, UC-009]
     entscheid: ENT-004
 aggregatsklassen: []
-verknuepfungsarten: []
+verknuepfungsarten:
+  - id: VA-001
+    typ: BetroffenesObjekt
+    bezeichnung: {de: Betroffenes Objekt, fr: Objet concerné}
+    quelle: dossier
+    ziel: fachdatenobjekt
+    gegenueber: VA-002
+    quellen: [UC-003, UC-008, UC-009, UC-010]
+    entscheid: ENT-007
+  - id: VA-002
+    typ: Geschaeft
+    bezeichnung: {de: Geschäft, fr: Affaire}
+    quelle: fachdatenobjekt
+    ziel: dossier
+    gegenueber: VA-001
+    quellen: [UC-003, UC-008, UC-009, UC-010]
+    entscheid: ENT-007
 fachdaten: []
 komponentenkonfigurationen: []
 geschaeftsobjektvorlagen: []
