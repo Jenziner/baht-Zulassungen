@@ -2,8 +2,60 @@
 # IDs: DT- (Dossiertyp), GA- (Geschaeftsart), PV- (bestehende Prozessvorlage), OP- (Ordnungsposition), GR- (Gruppe), PR- (Prozess),
 #      RK- (Registerkarte), FK- (Fachdaten-Katalog), FD- (Fachdatum), FDOT- (Fachdatenobjekttyp), AK- (Aggregatsklasse), VA- (Verknuepfungsart),
 #      KK- (Komponentenkonfiguration), GV- (Geschaeftsobjektvorlage)
-dossiertypen: []
-geschaeftsarten: []
+dossiertypen:
+  - id: DT-001
+    typ: Zulassung
+    bezeichnung: {de: Zulassung, fr: Immatriculation}
+    geschaeftsarten:
+      - {ref: GA-001, initialwert: true}
+      - {ref: GA-002}
+      - {ref: GA-003}
+    prozessvorlagen: []
+    quellen: [UC-003, UC-004, UC-005, UC-006, UC-007, UC-012]
+    entscheid: ENT-005
+  - id: DT-002
+    typ: PeriodischeKontrolle
+    bezeichnung: {de: Periodische Kontrolle, fr: Contrôle périodique}
+    geschaeftsarten:
+      - {ref: GA-001, initialwert: true}
+      - {ref: GA-002}
+      - {ref: GA-003}
+    prozessvorlagen: []
+    quellen: [UC-010, UC-004, UC-005, UC-006]
+    entscheid: ENT-005
+  - id: DT-003
+    typ: Aenderung
+    bezeichnung: {de: Änderung, fr: Modification}
+    geschaeftsarten: []
+    prozessvorlagen: []
+    quellen: [UC-008, UC-007, UC-012]
+    entscheid: ENT-005
+  - id: DT-004
+    typ: Loeschung
+    bezeichnung: {de: Löschung, fr: Radiation}
+    geschaeftsarten: []
+    prozessvorlagen: []
+    quellen: [UC-009, UC-012]
+    entscheid: ENT-005
+geschaeftsarten:
+  - id: GA-001
+    typ: Inspektion
+    bezeichnung: {de: Inspektion, fr: Inspection}
+    prozessvorlagen: []
+    quellen: [UC-004]
+    entscheid: ENT-005
+  - id: GA-002
+    typ: Nachpruefung
+    bezeichnung: {de: Nachprüfung, fr: Contre-vérification}
+    prozessvorlagen: []
+    quellen: [UC-004]
+    entscheid: ENT-005
+  - id: GA-003
+    typ: Nachkontrolle
+    bezeichnung: {de: Nachkontrolle, fr: Contrôle de suivi}
+    prozessvorlagen: []
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-005
 prozessvorlagen: []
 ordnungspositionen: []
 gruppen: []
@@ -43,4 +95,7 @@ verknuepfungsarten: []
 fachdaten: []
 komponentenkonfigurationen: []
 geschaeftsobjektvorlagen: []
-nicht_abgebildet: []
+nicht_abgebildet:
+  - {uc: UC-001, grund: Pflege des Fachdatenobjekts Person, kein Geschäft}
+  - {uc: UC-002, grund: Pflege des Fachdatenobjekts Person, kein Geschäft}
+  - {uc: UC-011, grund: Pflege des Fachdatenobjekts Person, kein Geschäft}
