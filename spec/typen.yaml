@@ -1,4 +1,4 @@
-# spec/typen.yaml - ab Runde 0 immer vorhanden, zunaechst mit leeren Listen.
+# spec/typen.yaml - ab Runde 0 immer vorhanden.
 # IDs: DT- (Dossiertyp), GA- (Geschaeftsart), PV- (bestehende Prozessvorlage), OP- (Ordnungsposition), GR- (Gruppe), PR- (Prozess),
 #      RK- (Registerkarte), FK- (Fachdaten-Katalog), FD- (Fachdatum), FDOT- (Fachdatenobjekttyp), AK- (Aggregatsklasse), VA- (Verknuepfungsart),
 #      KK- (Komponentenkonfiguration), GV- (Geschaeftsobjektvorlage)
@@ -10,7 +10,34 @@ gruppen: []
 prozesse: []
 registerkarten: []
 fachdatenkataloge: []
-fachdatenobjekttypen: []
+fachdatenobjekttypen:
+  - id: FDOT-001
+    typ: Person
+    bezeichnung: {de: Person, fr: Personne}
+    empfaenger: true
+    empfaenger_grund: Eigner und Inspektor sind externe Empfaenger von Mails (UC-001, UC-002, UC-003, UC-004, UC-006)
+    quellen: [UC-001, UC-002, UC-011]
+    entscheid: ENT-001
+  - id: FDOT-002
+    typ: Schiff
+    bezeichnung: {de: Schiff, fr: Bateau}
+    quellen: [UC-003, UC-004, UC-006, UC-008, UC-009]
+    entscheid: ENT-002
+  - id: FDOT-003
+    typ: Zulassungsnummer
+    bezeichnung: {de: Zulassungsnummer, fr: Numéro d'immatriculation}
+    quellen: [UC-006, UC-008, UC-009]
+    entscheid: ENT-003
+  - id: FDOT-004
+    typ: See
+    bezeichnung: {de: See, fr: Lac}
+    quellen: [UC-002, UC-003, UC-006]
+    entscheid: ENT-004
+  - id: FDOT-005
+    typ: Hafen
+    bezeichnung: {de: Hafen, fr: Port}
+    quellen: [UC-003, UC-006, UC-008, UC-009]
+    entscheid: ENT-004
 aggregatsklassen: []
 verknuepfungsarten: []
 fachdaten: []
