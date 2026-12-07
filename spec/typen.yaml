@@ -71,8 +71,45 @@ ordnungspositionen:
     entscheid: ENT-006
 gruppen: []
 prozesse: []
-registerkarten: []
-fachdatenkataloge: []
+registerkarten:
+  - id: RK-001
+    typ: Zulassung
+    bezeichnung: {de: Zulassung, fr: Immatriculation}
+    registerkartenname: {de: Zulassung, fr: Immatriculation}
+    quellen: [UC-006, UC-007, UC-009, UC-010]
+    entscheid: ENT-009
+  - id: RK-002
+    typ: Stammdaten
+    bezeichnung: {de: Stammdaten, fr: Données de base}
+    registerkartenname: {de: Stammdaten, fr: Données de base}
+    quellen: [UC-001, UC-002, UC-003, UC-011]
+    entscheid: ENT-009
+fachdatenkataloge:
+  - id: FK-001
+    typ: Klasse
+    bezeichnung: {de: Klasse, fr: Classe}
+    werte:
+      - {typ: Motorboot, name: {de: Motorboot, fr: Bateau à moteur}}
+      - {typ: Segelboot, name: {de: Segelboot, fr: Voilier}}
+    quellen: [UC-003, UC-006]
+    entscheid: ENT-010
+  - id: FK-002
+    typ: Zulassungsstatus
+    bezeichnung: {de: Zulassungsstatus, fr: Statut d'immatriculation}
+    werte:
+      - {typ: Aktiv, name: {de: Aktiv, fr: Actif}}
+      - {typ: Geloescht, name: {de: Gelöscht, fr: Radié}}
+    quellen: [UC-006, UC-009, UC-010]
+    entscheid: ENT-010
+  - id: FK-003
+    typ: Loeschgrund
+    bezeichnung: {de: Löschgrund, fr: Motif de radiation}
+    werte:
+      - {typ: Eigner, name: {de: Eigner, fr: Propriétaire}}
+      - {typ: Amt, name: {de: Amt, fr: Office}}
+      - {typ: Inspektor, name: {de: Inspektor, fr: Inspecteur}}
+    quellen: [UC-009]
+    entscheid: ENT-010
 fachdatenobjekttypen:
   - id: FDOT-001
     typ: Person
@@ -119,7 +156,245 @@ verknuepfungsarten:
     gegenueber: VA-001
     quellen: [UC-003, UC-008, UC-009, UC-010]
     entscheid: ENT-007
-fachdaten: []
+fachdaten:
+  - id: FD-001
+    typ: Name
+    bezeichnung: {de: Name, fr: Nom}
+    datentyp: text
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-001}, {ref: FDOT-002}, {ref: FDOT-004}, {ref: FDOT-005}]
+    quellen: [UC-001, UC-002, UC-003, UC-011]
+    entscheid: ENT-010
+  - id: FD-002
+    typ: Mail
+    bezeichnung: {de: Mail, fr: E-mail}
+    datentyp: text
+    registerkarte: RK-002
+    erforderlich: true
+    validierung: Die Mailadresse ist eindeutig je Person (Absicht, noch nicht umgesetzt).
+    verwendung: [{ref: FDOT-001}, {ref: FDOT-005}]
+    quellen: [UC-001, UC-002, UC-006, UC-011]
+    entscheid: ENT-010
+  - id: FD-003
+    typ: Adresse
+    bezeichnung: {de: Adresse, fr: Adresse}
+    datentyp: text
+    zeilen: 3
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-001}]
+    quellen: [UC-001, UC-011]
+    entscheid: ENT-010
+  - id: FD-004
+    typ: Telefon
+    bezeichnung: {de: Telefon, fr: Téléphone}
+    datentyp: text
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-001}]
+    quellen: [UC-011]
+    entscheid: ENT-010
+  - id: FD-005
+    typ: Seen
+    bezeichnung: {de: Seen, fr: Lacs}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-004
+    liste: true
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-001}]
+    quellen: [UC-002, UC-003, UC-011]
+    entscheid: ENT-010
+  - id: FD-006
+    typ: Kuerzel
+    bezeichnung: {de: Kürzel, fr: Abréviation}
+    datentyp: text
+    maxlaenge: 3
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-004}]
+    quellen: [UC-003, UC-006]
+    entscheid: ENT-010
+  - id: FD-007
+    typ: See
+    bezeichnung: {de: See, fr: Lac}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-004
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-005}]
+    quellen: [UC-003, UC-008]
+    entscheid: ENT-010
+  - id: FD-008
+    typ: Klasse
+    bezeichnung: {de: Klasse, fr: Classe}
+    datentyp: katalog
+    katalog: FK-001
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-006]
+    entscheid: ENT-010
+  - id: FD-009
+    typ: Gewicht
+    bezeichnung: {de: Gewicht in kg, fr: Poids en kg}
+    datentyp: ganzzahl
+    negativ: false
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-006]
+    entscheid: ENT-010
+  - id: FD-010
+    typ: HatMotor
+    bezeichnung: {de: Hat Motor, fr: A un moteur}
+    datentyp: janein
+    initialwert: false
+    erforderlich: true
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-004]
+    entscheid: ENT-010
+  - id: FD-011
+    typ: HatSchraube
+    bezeichnung: {de: Hat Schraube, fr: A une hélice}
+    datentyp: janein
+    initialwert: false
+    erforderlich: true
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-004]
+    entscheid: ENT-010
+  - id: FD-012
+    typ: Eigner
+    bezeichnung: {de: Eigner, fr: Propriétaire}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-008]
+    entscheid: ENT-010
+  - id: FD-013
+    typ: Inspektor
+    bezeichnung: {de: Inspektor, fr: Inspecteur}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-004, UC-008, UC-010]
+    entscheid: ENT-010
+  - id: FD-014
+    typ: Hafen
+    bezeichnung: {de: Hafen, fr: Port}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-005
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-006, UC-008, UC-009]
+    entscheid: ENT-004
+  - id: FD-015
+    typ: Anlegestelle
+    bezeichnung: {de: Anlegestelle, fr: Emplacement}
+    datentyp: text
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-003, UC-006, UC-008]
+    entscheid: ENT-004
+  - id: FD-016
+    typ: Zulassungsnummer
+    bezeichnung: {de: Zulassungsnummer, fr: Numéro d'immatriculation}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-003
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-006, UC-008, UC-009]
+    entscheid: ENT-003
+  - id: FD-017
+    typ: Zulassungsstatus
+    bezeichnung: {de: Zulassungsstatus, fr: Statut}
+    datentyp: katalog
+    katalog: FK-002
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-006, UC-009, UC-010]
+    entscheid: ENT-002
+  - id: FD-018
+    typ: ZugelassenAm
+    bezeichnung: {de: Zugelassen am, fr: Immatriculé le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-006]
+    entscheid: ENT-002
+  - id: FD-019
+    typ: NaechsteInspektion
+    bezeichnung: {de: Nächste Inspektion fällig am, fr: Prochaine inspection due le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-004, UC-006, UC-010]
+    entscheid: ENT-002
+  - id: FD-020
+    typ: AusgegebenAm
+    bezeichnung: {de: Ausgegeben am, fr: Remis le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-007, UC-008]
+    entscheid: ENT-002
+  - id: FD-021
+    typ: GeloeschtAm
+    bezeichnung: {de: Gelöscht am, fr: Radié le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-009]
+    entscheid: ENT-002
+  - id: FD-022
+    typ: Loeschgrund
+    bezeichnung: {de: Löschgrund, fr: Motif de radiation}
+    datentyp: katalog
+    katalog: FK-003
+    registerkarte: RK-001
+    verwendung: [{ref: FDOT-002}]
+    quellen: [UC-009]
+    entscheid: ENT-002
+  - id: FD-023
+    typ: Seekuerzel
+    bezeichnung: {de: Seekürzel, fr: Abréviation du lac}
+    datentyp: text
+    maxlaenge: 3
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-003}]
+    quellen: [UC-006, UC-008]
+    entscheid: ENT-003
+  - id: FD-024
+    typ: Laufnummer
+    bezeichnung: {de: Laufnummer, fr: Numéro courant}
+    datentyp: text
+    maxlaenge: 5
+    registerkarte: RK-002
+    validierung: Seekürzel und Laufnummer sind zusammen eindeutig; die Prüfung, ob der Wert schon existiert, hilft der Zulassungsstelle (Absicht, noch nicht umgesetzt).
+    verwendung: [{ref: FDOT-003}]
+    quellen: [UC-006, UC-008]
+    entscheid: ENT-003
+  - id: FD-025
+    typ: GesperrtBis
+    bezeichnung: {de: Gesperrt bis, fr: Bloqué jusqu'au}
+    datentyp: datum
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-003}]
+    quellen: [UC-008, UC-009]
+    entscheid: ENT-003
+  - id: FD-026
+    typ: ReserviertFuer
+    bezeichnung: {de: Reserviert für, fr: Réservé pour}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    registerkarte: RK-002
+    verwendung: [{ref: FDOT-003}]
+    quellen: [UC-008, UC-009]
+    entscheid: ENT-003
 komponentenkonfigurationen: []
 geschaeftsobjektvorlagen: []
 nicht_abgebildet:
