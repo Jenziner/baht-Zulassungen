@@ -1,0 +1,19 @@
+# spec/typen.yaml - ab Runde 0 immer vorhanden, zunaechst mit leeren Listen.
+# IDs: DT- (Dossiertyp), GA- (Geschaeftsart), PV- (bestehende Prozessvorlage), OP- (Ordnungsposition), GR- (Gruppe), PR- (Prozess),
+#      RK- (Registerkarte), FK- (Fachdaten-Katalog), FD- (Fachdatum), FDOT- (Fachdatenobjekttyp), AK- (Aggregatsklasse), VA- (Verknuepfungsart),
+#      KK- (Komponentenkonfiguration), GV- (Geschaeftsobjektvorlage)
+dossiertypen: []
+geschaeftsarten: []
+prozessvorlagen: []
+ordnungspositionen: []
+gruppen: []
+prozesse: []
+registerkarten: []
+fachdatenkataloge: []
+fachdatenobjekttypen: []
+aggregatsklassen: []
+verknuepfungsarten: []
+fachdaten: []
+komponentenkonfigurationen: []
+geschaeftsobjektvorlagen: []
+nicht_abgebildet: []
