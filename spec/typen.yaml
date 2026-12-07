@@ -10,7 +10,7 @@ dossiertypen:
       - {ref: GA-001, initialwert: true}
       - {ref: GA-002}
       - {ref: GA-003}
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-001}]
     quellen: [UC-003, UC-004, UC-005, UC-006, UC-007, UC-012]
     entscheid: ENT-005
   - id: DT-002
@@ -20,40 +20,40 @@ dossiertypen:
       - {ref: GA-001, initialwert: true}
       - {ref: GA-002}
       - {ref: GA-003}
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-002}]
     quellen: [UC-010, UC-004, UC-005, UC-006]
     entscheid: ENT-005
   - id: DT-003
     typ: Aenderung
     bezeichnung: {de: Änderung, fr: Modification}
     geschaeftsarten: []
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-003}]
     quellen: [UC-008, UC-007, UC-012]
     entscheid: ENT-005
   - id: DT-004
     typ: Loeschung
     bezeichnung: {de: Löschung, fr: Radiation}
     geschaeftsarten: []
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-004}]
     quellen: [UC-009, UC-012]
     entscheid: ENT-005
 geschaeftsarten:
   - id: GA-001
     typ: Inspektion
     bezeichnung: {de: Inspektion, fr: Inspection}
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-005}]
     quellen: [UC-004]
     entscheid: ENT-005
   - id: GA-002
     typ: Nachpruefung
     bezeichnung: {de: Nachprüfung, fr: Contre-vérification}
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-005}]
     quellen: [UC-004]
     entscheid: ENT-005
   - id: GA-003
     typ: Nachkontrolle
     bezeichnung: {de: Nachkontrolle, fr: Contrôle de suivi}
-    prozessvorlagen: []
+    prozessvorlagen: [{ref: PR-005}]
     quellen: [UC-004, UC-005]
     entscheid: ENT-005
 prozessvorlagen: []
@@ -70,7 +70,103 @@ ordnungspositionen:
     quellen: [UC-003, UC-008, UC-009, UC-010]
     entscheid: ENT-006
 gruppen: []
-prozesse: []
+prozesse:
+  - id: PR-001
+    typ: Zulassung
+    bezeichnung: {de: Zulassung, fr: Immatriculation}
+    aktivitaetsobjekt: dossier
+    eingang:
+      - {aktivitaet: Antrag erfassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Angaben prüfen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    verarbeitung:
+      - {aktivitaet: Inspektor zuweisen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Bestätigungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Abnahme veranlassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Rechnung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung signieren, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    ausgang:
+      - {aktivitaet: Verfügungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Hafenmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Ausweis und Schild ausgeben, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Zustellnachweis ablegen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Antrag abschliessen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    quellen: [UC-003, UC-006, UC-007, UC-012]
+    entscheid: ENT-013
+  - id: PR-002
+    typ: PeriodischeKontrolle
+    bezeichnung: {de: Periodische Kontrolle, fr: Contrôle périodique}
+    aktivitaetsobjekt: dossier
+    eingang:
+      - {aktivitaet: Fälligkeit prüfen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Ankündigungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    verarbeitung:
+      - {aktivitaet: Abnahme veranlassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Rechnung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung signieren, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    ausgang:
+      - {aktivitaet: Verfügungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Zustellnachweis ablegen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Kontrolle abschliessen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    quellen: [UC-010, UC-004, UC-006, UC-012]
+    entscheid: ENT-013
+  - id: PR-003
+    typ: Aenderung
+    bezeichnung: {de: Änderung, fr: Modification}
+    aktivitaetsobjekt: dossier
+    eingang:
+      - {aktivitaet: Änderungsantrag erfassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Angaben prüfen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    verarbeitung:
+      - {aktivitaet: Schiffsdaten nachführen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Rechnung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung signieren, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    ausgang:
+      - {aktivitaet: Verfügungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Hafenmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Ausweis und Schild ausgeben, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Zustellnachweis ablegen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Änderung abschliessen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    quellen: [UC-008, UC-007, UC-012]
+    entscheid: ENT-013
+  - id: PR-004
+    typ: Loeschung
+    bezeichnung: {de: Löschung, fr: Radiation}
+    aktivitaetsobjekt: dossier
+    eingang:
+      - {aktivitaet: Löschung erfassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Löschgrund prüfen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    verarbeitung:
+      - {aktivitaet: Verfügung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Rechnung erstellen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Verfügung signieren, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    ausgang:
+      - {aktivitaet: Verfügungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Zustellnachweis ablegen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Rechtskraft vermerken, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Zulassung löschen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Hafenmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Löschung abschliessen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    quellen: [UC-009, UC-012]
+    entscheid: ENT-013
+  - id: PR-005
+    typ: Abnahme
+    bezeichnung: {de: Abnahme, fr: Réception}
+    aktivitaetsobjekt: geschaeftsvorfall
+    eingang:
+      - {aktivitaet: Abnahmemail prüfen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    verarbeitung:
+      - {aktivitaet: Abnahme erfassen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Mängel festhalten, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Frist setzen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    ausgang:
+      - {aktivitaet: Bestätigungsmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Mängelmail versenden, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+      - {aktivitaet: Abnahme abschliessen, empfaenger: {dynamisch: ProzesseigentuemerOhneGruppe}}
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-013
 registerkarten:
   - id: RK-001
     typ: Zulassung
@@ -487,7 +583,7 @@ fachdaten:
     typ: EingereichtAm
     bezeichnung: {de: Eingereicht am, fr: Déposé le}
     datentyp: datum
-    initialwert: heute
+    jetzt_initial: true
     registerkarte: RK-001
     verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
     quellen: [UC-003, UC-008, UC-009]
