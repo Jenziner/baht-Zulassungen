@@ -110,6 +110,58 @@ fachdatenkataloge:
       - {typ: Inspektor, name: {de: Inspektor, fr: Inspecteur}}
     quellen: [UC-009]
     entscheid: ENT-010
+  - id: FK-004
+    typ: Antragsstatus
+    bezeichnung: {de: Antragsstatus, fr: Statut de la demande}
+    werte:
+      - {typ: Offen, name: {de: Offen, fr: Ouvert}}
+      - {typ: InInspektion, name: {de: In Inspektion, fr: En inspection}}
+      - {typ: Entschieden, name: {de: Entschieden, fr: Décidé}}
+    quellen: [UC-003, UC-004, UC-006, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FK-005
+    typ: Versandart
+    bezeichnung: {de: Versandart, fr: Mode d'envoi}
+    werte:
+      - {typ: MailMitSignatur, name: {de: Mail mit Signatur, fr: E-mail avec signature}}
+      - {typ: Einschreiben, name: {de: Einschreiben, fr: Envoi recommandé}}
+    quellen: [UC-006, UC-009, UC-012]
+    entscheid: ENT-011
+  - id: FK-006
+    typ: Verfuegungsart
+    bezeichnung: {de: Verfügungsart, fr: Type de décision}
+    werte:
+      - {typ: Positiv, name: {de: Positiv, fr: Positive}}
+      - {typ: Negativ, name: {de: Negativ, fr: Négative}}
+    quellen: [UC-006]
+    entscheid: ENT-011
+  - id: FK-007
+    typ: Aenderungsgegenstand
+    bezeichnung: {de: Änderungsgegenstand, fr: Objet de la modification}
+    werte:
+      - {typ: Eigentuemerwechsel, name: {de: Eigentümerwechsel, fr: Changement de propriétaire}}
+      - {typ: Seewechsel, name: {de: Seewechsel, fr: Changement de lac}}
+      - {typ: Hafenwechsel, name: {de: Hafenwechsel, fr: Changement de port}}
+      - {typ: Anlegestelle, name: {de: Anlegestelle, fr: Emplacement}}
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FK-008
+    typ: AntragInspektor
+    bezeichnung: {de: Antrag des Inspektors, fr: Proposition de l'inspecteur}
+    werte:
+      - {typ: Annahme, name: {de: Annahme, fr: Acceptation}}
+      - {typ: Ablehnung, name: {de: Ablehnung, fr: Refus}}
+    quellen: [UC-004]
+    entscheid: ENT-011
+  - id: FK-009
+    typ: Befund
+    bezeichnung: {de: Befund, fr: Constat}
+    werte:
+      - {typ: OhneMangel, name: {de: Ohne Mangel, fr: Sans défaut}}
+      - {typ: LeichterMangel, name: {de: Leichter Mangel, fr: Défaut léger}}
+      - {typ: SchwererMangel, name: {de: Schwerer Mangel, fr: Défaut grave}}
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-011
 fachdatenobjekttypen:
   - id: FDOT-001
     typ: Person
@@ -355,7 +407,7 @@ fachdaten:
     datentyp: katalog
     katalog: FK-003
     registerkarte: RK-001
-    verwendung: [{ref: FDOT-002}]
+    verwendung: [{ref: FDOT-002}, {ref: DT-004}]
     quellen: [UC-009]
     entscheid: ENT-002
   - id: FD-023
@@ -395,6 +447,248 @@ fachdaten:
     verwendung: [{ref: FDOT-003}]
     quellen: [UC-008, UC-009]
     entscheid: ENT-003
+  - id: FD-027
+    typ: GeschaeftSchiff
+    bezeichnung: {de: Schiff, fr: Bateau}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-002
+    verknuepfung: VA-001
+    entwicklungsbedarf: Kopplung von Objektzeiger und Stammdatenverknüpfung nicht konfigurierbar; die Verknüpfung wird zunächst von Hand angelegt (ENT-007).
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-003, UC-008, UC-009, UC-010]
+    entscheid: ENT-011
+  - id: FD-028
+    typ: GeschaeftEigner
+    bezeichnung: {de: Eigner, fr: Propriétaire}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    verknuepfung: VA-001
+    entwicklungsbedarf: Kopplung von Objektzeiger und Stammdatenverknüpfung nicht konfigurierbar; die Verknüpfung wird zunächst von Hand angelegt (ENT-007).
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-003, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-029
+    typ: GeschaeftInspektor
+    bezeichnung: {de: Inspektor, fr: Inspecteur}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    verknuepfung: VA-001
+    entwicklungsbedarf: Kopplung von Objektzeiger und Stammdatenverknüpfung nicht konfigurierbar; die Verknüpfung wird zunächst von Hand angelegt (ENT-007).
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}]
+    quellen: [UC-003, UC-004, UC-010]
+    entscheid: ENT-011
+  - id: FD-030
+    typ: EingereichtAm
+    bezeichnung: {de: Eingereicht am, fr: Déposé le}
+    datentyp: datum
+    initialwert: heute
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-003, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-031
+    typ: Antragsstatus
+    bezeichnung: {de: Antragsstatus, fr: Statut de la demande}
+    datentyp: katalog
+    katalog: FK-004
+    initialwert: Offen
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-003, UC-004, UC-006, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-032
+    typ: Verfuegungsart
+    bezeichnung: {de: Verfügungsart, fr: Type de décision}
+    datentyp: katalog
+    katalog: FK-006
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}]
+    quellen: [UC-006]
+    entscheid: ENT-011
+  - id: FD-033
+    typ: Versandart
+    bezeichnung: {de: Versandart, fr: Mode d'envoi}
+    datentyp: katalog
+    katalog: FK-005
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-006, UC-009, UC-012]
+    entscheid: ENT-011
+  - id: FD-034
+    typ: Begruendung
+    bezeichnung: {de: Begründung, fr: Motivation}
+    datentyp: text
+    zeilen: 5
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-004}]
+    quellen: [UC-006, UC-009]
+    entscheid: ENT-011
+  - id: FD-035
+    typ: RechtskraftAm
+    bezeichnung: {de: Rechtskraft am, fr: Entrée en force le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-006, UC-009, UC-012]
+    entscheid: ENT-011
+  - id: FD-036
+    typ: ZugestelltAm
+    bezeichnung: {de: Zugestellt am, fr: Notifié le}
+    datentyp: datumzeit
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-012]
+    entscheid: ENT-011
+  - id: FD-037
+    typ: RechnungBetrag
+    bezeichnung: {de: Betrag der Rechnung in CHF, fr: Montant de la facture en CHF}
+    datentyp: festkomma
+    nachkommastellen: 2
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-006, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-038
+    typ: RechnungFaelligAm
+    bezeichnung: {de: Rechnung fällig am, fr: Facture échue le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-006, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-039
+    typ: SapGemeldetAm
+    bezeichnung: {de: An SAP gemeldet am, fr: Annoncé à SAP le}
+    datentyp: datum
+    entwicklungsbedarf: Der nächtliche Abendlauf setzt das Datum und meldet die Rechnung an SAP; Funktion noch nicht spezifiziert.
+    registerkarte: RK-001
+    verwendung: [{ref: DT-001}, {ref: DT-002}, {ref: DT-003}, {ref: DT-004}]
+    quellen: [UC-006, UC-008, UC-009]
+    entscheid: ENT-011
+  - id: FD-040
+    typ: Aenderungsgegenstand
+    bezeichnung: {de: Änderungsgegenstand, fr: Objet de la modification}
+    datentyp: katalog
+    katalog: FK-007
+    registerkarte: RK-001
+    verwendung: [{ref: DT-003}]
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FD-041
+    typ: NeuerEigner
+    bezeichnung: {de: Neuer Eigner, fr: Nouveau propriétaire}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-001
+    verknuepfung: VA-001
+    entwicklungsbedarf: Kopplung von Objektzeiger und Stammdatenverknüpfung nicht konfigurierbar; die Verknüpfung wird zunächst von Hand angelegt (ENT-007).
+    registerkarte: RK-001
+    verwendung: [{ref: DT-003}]
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FD-042
+    typ: NeuerHafen
+    bezeichnung: {de: Neuer Hafen, fr: Nouveau port}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-005
+    registerkarte: RK-001
+    verwendung: [{ref: DT-003}]
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FD-043
+    typ: NeueAnlegestelle
+    bezeichnung: {de: Neue Anlegestelle, fr: Nouvel emplacement}
+    datentyp: text
+    registerkarte: RK-001
+    verwendung: [{ref: DT-003}]
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FD-044
+    typ: NeueZulassungsnummer
+    bezeichnung: {de: Neue Zulassungsnummer, fr: Nouveau numéro d'immatriculation}
+    datentyp: objektzeiger
+    zeigertyp: fachdatenobjekt
+    fdo_typ: FDOT-003
+    registerkarte: RK-001
+    verwendung: [{ref: DT-003}]
+    quellen: [UC-008]
+    entscheid: ENT-011
+  - id: FD-045
+    typ: DurchgefuehrtAm
+    bezeichnung: {de: Durchgeführt am, fr: Effectué le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-011
+  - id: FD-046
+    typ: Aufwand
+    bezeichnung: {de: Aufwand in Stunden, fr: Charge en heures}
+    datentyp: festkomma
+    nachkommastellen: 2
+    negativ: false
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-011
+  - id: FD-047
+    typ: InspektorAntrag
+    bezeichnung: {de: Antrag des Inspektors, fr: Proposition de l'inspecteur}
+    datentyp: katalog
+    katalog: FK-008
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004]
+    entscheid: ENT-011
+  - id: FD-048
+    typ: Befund
+    bezeichnung: {de: Befund, fr: Constat}
+    datentyp: katalog
+    katalog: FK-009
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-011
+  - id: FD-049
+    typ: InspektorBegruendung
+    bezeichnung: {de: Begründung des Inspektors, fr: Motivation de l'inspecteur}
+    datentyp: text
+    zeilen: 5
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004]
+    entscheid: ENT-011
+  - id: FD-050
+    typ: BehebungBis
+    bezeichnung: {de: Behebung bis, fr: Élimination jusqu'au}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004, UC-005]
+    entscheid: ENT-011
+  - id: FD-051
+    typ: NaechsteInspektionAm
+    bezeichnung: {de: Nächste Inspektion am, fr: Prochaine inspection le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: GA-001}, {ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-004, UC-006, UC-010]
+    entscheid: ENT-011
+  - id: FD-052
+    typ: BehebungGemeldetAm
+    bezeichnung: {de: Mängelbehebung gemeldet am, fr: Élimination des défauts annoncée le}
+    datentyp: datum
+    registerkarte: RK-001
+    verwendung: [{ref: GA-002}, {ref: GA-003}]
+    quellen: [UC-005]
+    entscheid: ENT-011
 komponentenkonfigurationen: []
 geschaeftsobjektvorlagen: []
 nicht_abgebildet:
