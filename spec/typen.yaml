@@ -786,7 +786,35 @@ fachdaten:
     quellen: [UC-005]
     entscheid: ENT-011
 komponentenkonfigurationen: []
-geschaeftsobjektvorlagen: []
+geschaeftsobjektvorlagen:
+  - id: GV-001
+    typ: NeueZulassung
+    bezeichnung: {de: Neue Zulassung, fr: Nouvelle immatriculation}
+    dossiertyp: DT-001
+    prozess: PR-001
+    quellen: [UC-003]
+    entscheid: ENT-015
+  - id: GV-002
+    typ: NeueKontrolle
+    bezeichnung: {de: Neue periodische Kontrolle, fr: Nouveau contrôle périodique}
+    dossiertyp: DT-002
+    prozess: PR-002
+    quellen: [UC-010]
+    entscheid: ENT-015
+  - id: GV-003
+    typ: NeueAenderung
+    bezeichnung: {de: Neue Änderung, fr: Nouvelle modification}
+    dossiertyp: DT-003
+    prozess: PR-003
+    quellen: [UC-008]
+    entscheid: ENT-015
+  - id: GV-004
+    typ: NeueLoeschung
+    bezeichnung: {de: Neue Löschung, fr: Nouvelle radiation}
+    dossiertyp: DT-004
+    prozess: PR-004
+    quellen: [UC-009]
+    entscheid: ENT-015
 nicht_abgebildet:
   - {uc: UC-001, grund: Pflege des Fachdatenobjekts Person, kein Geschäft}
   - {uc: UC-002, grund: Pflege des Fachdatenobjekts Person, kein Geschäft}
