@@ -1,11 +1,11 @@
 # spec/kontext.yaml - Intake (Schritt 0)
-# Fixwerte von and (Transportkanal, App-Version, Export-Benutzer, Kultur) stehen nicht hier.
+# Fixwerte von an-machinator (Transportkanal, App-Version, Export-Benutzer, Kultur) stehen nicht hier.
 departement: UVEK
 amt: BAHT
 gekonf: SZUL
 gekonf_name: Schiffszulassung
-ucg_repo: Jenziner/baht-Zulassungen
-ucg_version: main@5a1fa93   # kein Tag vorhanden; Commit 5a1fa934eb3cc13afc3938d752189654b5bc8d38
-ans_version: v2.5.0
+scriba_repo: Jenziner/baht-Zulassungen
+scriba_version: main@5a1fa93   # kein Tag vorhanden; Commit 5a1fa934eb3cc13afc3938d752189654b5bc8d38
+an-mensor_version: v2.6.0
 sprachen: [de, fr]
 vorhandene_prozessvorlagen: []

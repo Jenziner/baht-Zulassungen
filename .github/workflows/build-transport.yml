@@ -1,4 +1,4 @@
-# Quelle: and v2.5.0, templates/github-workflow-build-transport.yml
+# Quelle: an-machinator v2.6.0, templates/github-workflow-build-transport.yml
 # Baut die Transportdateien und committet sie nach code/ auf den PR-Branch.
 name: build-transport
 on:

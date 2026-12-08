@@ -12,12 +12,12 @@
 | Gesprächssprache / Dokumentsprache | Deutsch / Deutsch (Bezeichnungen: de, fr) |
 | Anrede | Du |
 | Freigabe | Benutzer (Business Analyst) |
-| ans-Version | v2.5.0 |
-| ucg-Version der UC-Doku | main@5a1fa93 (UC-001 bis UC-012, alle Approved am 2026-12-02) |
+| an-mensor-Version | v2.6.0 |
+| scriba-Version der UC-Doku | main@5a1fa93 (UC-001 bis UC-012, alle Approved am 2026-12-02) |
 
 ## Ausschnitt (Durchstich)
 
-Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf des KI-Vorgehens mit bewusst vielen Objekten. Arbeit in einem Chat. Runden 0 bis 5 gemergt (PR 15 bis 21), Runde 6 (Konfiguration und Vorlagen) entschieden. Der Ausschnitt ist vollständig spezifiziert und für and bereit.
+Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf des KI-Vorgehens mit bewusst vielen Objekten. Arbeit in einem Chat. Runden 0 bis 5 gemergt (PR 15 bis 21), Runde 6 (Konfiguration und Vorlagen) entschieden. Der Ausschnitt ist vollständig spezifiziert und für an-machinator bereit.
 
 ## Entscheidungen
 
@@ -45,7 +45,7 @@ Siehe `rueckfragen.md`. Offene: 0 (RF-001 und RF-002 beantwortet). Die Abweichun
 
 ## Typen
 
-| ID | Art | Typ-Kürzel | Entscheid | Bereit für and |
+| ID | Art | Typ-Kürzel | Entscheid | Bereit für an-machinator |
 |---|---|---|---|---|
 | FDOT-001 bis FDOT-005 | Fachdatenobjekttyp | Person, Schiff, Zulassungsnummer, See, Hafen | ENT-001 bis ENT-004 | ja |
 | DT-001 bis DT-004 | Dossiertyp | Zulassung, PeriodischeKontrolle, Aenderung, Loeschung | ENT-005 | ja (mit Prozess PR-001 bis PR-004) |
@@ -81,8 +81,8 @@ Keine Komponentenkonfiguration (ENT-014).
 - Keine Komponentenkonfiguration: Gebührentarif und Stundensatz sind kein einstellbarer Wert, der Betrag ist ein Handfeld (ENT-014). Das Beispiel-Excel gehört zu einer Signaturprüf-Komponente und ist nicht übertragbar.
 - Vier Geschäftsobjektvorlagen (je Dossiertyp) mit vorbelegtem Prozess, ohne Skript (ENT-015).
 - Entwicklungsbedarf: nächtlicher Zeitgeber (UC-010), Abendlauf SAP (An SAP gemeldet am), automatischer Mailversand, Kopplung Objektzeiger und Stammdatenverknüpfung (ENT-007), Verzweigung nach Befund, Berechnung des Rechnungsbetrags.
-- `build-transport` scheitert noch am alten Pfad `docs/actanova/kontext.yaml`; die Korrektur liegt bei and.
+- `build-transport` scheitert noch am alten Pfad `docs/actanova/kontext.yaml`; die Korrektur liegt bei an-machinator.
 
 ## Next session
 
-Ausschnitt entschieden und gemergt, bereit für and (Transportdateien). Offene Punkte für eine spätere Runde: Komponentenkonfiguration für Gebührentarif und Stundensatz (Konfigurationstyp-ID und Eigenschaften liefert der Benutzer), Skripte für die Vorlagen (Mustercode des Benutzers), Prozesse mit Auswahl und Verzweigung, Aktivitätsnamen auf Französisch, Validierungen und Aktivierungsbedingungen, Dokumentfelder.
+Ausschnitt entschieden und gemergt, bereit für an-machinator (Transportdateien). Offene Punkte für eine spätere Runde: Komponentenkonfiguration für Gebührentarif und Stundensatz (Konfigurationstyp-ID und Eigenschaften liefert der Benutzer), Skripte für die Vorlagen (Mustercode des Benutzers), Prozesse mit Auswahl und Verzweigung, Aktivitätsnamen auf Französisch, Validierungen und Aktivierungsbedingungen, Dokumentfelder.

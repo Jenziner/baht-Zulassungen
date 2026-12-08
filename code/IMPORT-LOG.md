@@ -1,6 +1,6 @@
 # Import-Log
 
-| Datum | Datei | Slice | and-Version | Ergebnis | Meldung | Ursache | Massnahme |
+| Datum | Datei | Slice | an-machinator-Version | Ergebnis | Meldung | Ursache | Massnahme |
 |---|---|---|---|---|---|---|---|
 | 2026-12-07 | 01_BaseClassificationType | Gesamt (UC-001 bis UC-012) | v2.5.0 | OK | keine | - | - |
 | 2026-12-07 | 02_FachdatenKatalog | Gesamt | v2.5.0 | OK | keine | - | - |

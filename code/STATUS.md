@@ -1,15 +1,15 @@
-# and Status
+# an-machinator Status
 
 **System:** BAHT Schiffszulassung (GeKonf SZUL)
 **Last updated:** 2026-12-07
 
 ## Profil
 
-Business Analyst, Profi, Deutsch, Du. and-Version: v2.5.0 (Tag).
+Business Analyst, Profi, Deutsch, Du. an-machinator-Version: v2.6.0 (Tag).
 
 ## Ausschnitt (Slice)
 
-Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf. PR #23 (Tools, Action, code/) gemergt; Import-Log in and/slice-2-importlog.
+Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf. PR #23 (Tools, Action, code/) gemergt; Import-Log in an-machinator/slice-2-importlog.
 
 ## Erzeugte Dateien (Reihenfolge des Imports)
 
@@ -37,4 +37,4 @@ Alle 7 Dateien am 2026-12-07 ohne Fehler und ohne Warnung importiert (siehe IMPO
 
 ## Next session
 
-Keine. Weiterentwicklung der Werkzeuge beginnt bei ucg, fliesst in ans ein und wird mit and umgesetzt; sie ist nicht Teil der GeKonf SZUL.
+Keine. Weiterentwicklung der Werkzeuge beginnt bei scriba, fliesst in an-mensor ein und wird mit an-machinator umgesetzt; sie ist nicht Teil der GeKonf SZUL.
