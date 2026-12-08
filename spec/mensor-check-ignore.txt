@@ -1,4 +1,4 @@
-# Akzeptierte Warnungen des an-mensor-Checks (Stand Runde 4b). Jede Zeile ist ein Textteil einer Meldung.
+# Akzeptierte Warnungen des mensor-Checks (Stand Runde 4b). Jede Zeile ist ein Textteil einer Meldung.
 # Objektzeiger auf Fachdatenobjekte ohne Stammdatenverknuepfung: bewusst, die Verknuepfung gilt nur am Dossier (ENT-007)
 FD-005: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung
 FD-007: Objektzeiger auf Fachdatenobjekt ohne Stammdatenverknuepfung

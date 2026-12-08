@@ -50,4 +50,4 @@ Name und Mail sind bei allen Objekten gleich zu verstehen. Eine gemeinsame Defin
 
 ## Rückwirkungen
 
-Runde 4b: Die Fachdaten der Dossiers und Geschäftsvorfälle. Runde 5: Der Prozess greift auf Zulassungsstatus und Nächste Inspektion zu. Der Check meldet akzeptierte Warnungen zu den Objektzeigern ohne Verknüpfung und zu den Validierungsabsichten (siehe an-mensor-check-ignore.txt).
+Runde 4b: Die Fachdaten der Dossiers und Geschäftsvorfälle. Runde 5: Der Prozess greift auf Zulassungsstatus und Nächste Inspektion zu. Der Check meldet akzeptierte Warnungen zu den Objektzeigern ohne Verknüpfung und zu den Validierungsabsichten (siehe mensor-check-ignore.txt).
