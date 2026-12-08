@@ -5,11 +5,11 @@
 
 ## Profil
 
-Business Analyst, Profi, Deutsch, Du. an-machinator-Version: v2.6.0 (Tag).
+Business Analyst, Profi, Deutsch, Du. an-machinator-Version: v2.5.0 (Tag).
 
 ## Ausschnitt (Slice)
 
-Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf. PR #23 (Tools, Action, code/) gemergt; Import-Log in an-machinator/slice-2-importlog.
+Gesamte Schiffszulassung (UC-001 bis UC-012), zweiter Testlauf. PR #23 (Tools, Action, code/) gemergt; Import-Log in and/slice-2-importlog.
 
 ## Erzeugte Dateien (Reihenfolge des Imports)
 
