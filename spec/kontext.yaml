@@ -6,6 +6,6 @@ gekonf: SZUL
 gekonf_name: Schiffszulassung
 scriba_repo: Jenziner/baht-Zulassungen
 scriba_version: main@5a1fa93   # kein Tag vorhanden; Commit 5a1fa934eb3cc13afc3938d752189654b5bc8d38
-an-mensor_version: v2.6.0
+mensor_version: v2.6.0
 sprachen: [de, fr]
 vorhandene_prozessvorlagen: []
